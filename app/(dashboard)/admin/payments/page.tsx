@@ -1,0 +1,88 @@
+'use client'
+
+export const dynamic = 'force-dynamic';
+
+
+import { useEffect, useState } from 'react';
+import { IconLoader2 } from '@tabler/icons-react';
+import { adminApi } from '@/lib/api';
+import type { Payment, User, Plan } from '@/lib/types';
+
+const statusColor: Record<string, string> = {
+  paid: 'border-green-200 bg-green-100 text-green-700',
+  failed: 'border-red-200 bg-red-100 text-red-700',
+  created: 'border-gray-200 bg-gray-100 text-gray-600',
+  refunded: 'border-amber-200 bg-amber-100 text-amber-700',
+};
+
+export default function AdminPaymentsPage() {
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    adminApi.payments().then((res) => {
+      setPayments((res.data as { payments: Payment[] }).payments ?? []);
+    }).finally(() => setLoading(false));
+  }, []);
+
+  const total = payments.filter((p) => p.status === 'paid').reduce((sum, p) => sum + p.amount, 0);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-bold text-foreground">All Payments</h2>
+        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-2 text-sm">
+          <span className="text-green-700 font-semibold">Total Revenue: ₹{Math.round(total / 100).toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="flex justify-center py-16"><IconLoader2 className="animate-spin text-primary" size={28} /></div>
+      ) : (
+        <div className="rounded-xl border border-border overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/40">
+              <tr>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Teacher</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Plan</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Amount</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Credits</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Date</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border bg-card">
+              {payments.length === 0 ? (
+                <tr><td colSpan={6} className="py-8 text-center text-muted-foreground text-sm">No payments yet.</td></tr>
+              ) : (
+                payments.map((p) => {
+                  const teacher = p.teacher as User;
+                  const plan = p.plan as Plan;
+                  return (
+                    <tr key={p._id} className="hover:bg-muted/20">
+                      <td className="px-4 py-3">
+                        <p className="font-medium text-foreground">{typeof teacher === 'object' ? teacher.fullName : '—'}</p>
+                        <p className="text-xs text-muted-foreground">{typeof teacher === 'object' ? teacher.email : ''}</p>
+                      </td>
+                      <td className="px-4 py-3 text-foreground">{typeof plan === 'object' ? plan.name : '—'}</td>
+                      <td className="px-4 py-3 font-semibold text-foreground">₹{Math.round(p.amount / 100)}</td>
+                      <td className="px-4 py-3 text-foreground">{p.creditsGranted}</td>
+                      <td className="px-4 py-3">
+                        <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${statusColor[p.status] ?? ''}`}>{p.status}</span>
+                      </td>
+                      <td className="px-4 py-3 text-muted-foreground text-xs">
+                        {p.paidAt
+                          ? new Date(p.paidAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                          : new Date(p.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

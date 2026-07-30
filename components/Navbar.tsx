@@ -1,61 +1,174 @@
-import { IconMenu2, IconSchool } from "@tabler/icons-react";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import Image from "next/image";
+'use client';
 
-const navLinks = ["Home", "Courses", "Tutors", "About Us", "Contact"];
+import { useState } from 'react';
+import { IconMenu2, IconX } from '@tabler/icons-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Courses', href: '/#courses' },
+  { label: 'Tutors', href: '/#tutors' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
+];
 
 export default function Navbar() {
-    return (
-        <>
-            <header className="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur-sm shadow-sm">
-                <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white">
-                            <Image src="/logo.jpeg" height="300" width="300" alt="Logo" />
-                        </div>
-                        <div className="leading-tight">
-                            <p className="text-sm font-black tracking-tight text-foreground">
-                                LEARNING<span className="text-primary">HUB</span>24
-                            </p>
-                            <p className="text-[9px] font-medium tracking-widest text-muted-foreground">
-                                — BRIGHT FUTURE —
-                            </p>
-                        </div>
+  const { user, signOut, loading } = useAuth();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+
+  const initials = user?.fullName
+    ? user.fullName.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()
+    : '?';
+
+  async function handleSignOut() {
+    setShowUserMenu(false);
+    await signOut();
+    router.push('/');
+  }
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur-sm shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-2" id="nav-logo">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white overflow-hidden">
+            <Image src="/logo.jpeg" height={36} width={36} alt="Logo" />
+          </div>
+          <div className="leading-tight">
+            <p className="text-sm font-black tracking-tight text-foreground">
+              LEARNING<span className="text-primary">HUB</span>24
+            </p>
+            <p className="text-[9px] font-medium tracking-widest text-muted-foreground">
+              — BRIGHT FUTURE —
+            </p>
+          </div>
+        </Link>
+
+        {/* Desktop nav links */}
+        <nav className="hidden items-center gap-6 lg:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              id={`nav-link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+              className="text-sm font-medium transition-colors hover:text-primary text-foreground/70"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex items-center gap-2">
+          {loading ? null : user ? (
+            /* Authenticated: show avatar + dashboard link */
+            <div className="relative">
+              <button
+                onClick={() => setShowUserMenu((v) => !v)}
+                id="nav-user-menu"
+                className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 hover:bg-muted transition-colors"
+              >
+                <Avatar className="h-7 w-7">
+                  <AvatarFallback className="text-xs bg-primary text-primary-foreground">
+                    {initials}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="text-sm font-medium text-foreground hidden sm:block">
+                  {user.fullName?.split(' ')[0] ?? 'Me'}
+                </span>
+              </button>
+
+              {showUserMenu && (
+                <div className="absolute right-0 top-11 z-50 w-48 rounded-xl border border-border bg-popover shadow-lg overflow-hidden">
+                  <div className="px-4 py-3 border-b border-border">
+                    <p className="text-sm font-medium text-foreground truncate">{user.fullName}</p>
+                    <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+                  </div>
+                  <div className="py-1">
+                    <Link
+                      href={`/${user.role}`}
+                      onClick={() => setShowUserMenu(false)}
+                      id="nav-goto-dashboard"
+                      className="block px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                    >
+                      Dashboard
                     </Link>
-
-                    {/* Nav links */}
-                    <nav className="hidden items-center gap-6 lg:flex">
-                        {navLinks.map((link) => (
-                            <a
-                                key={link}
-                                href={link.toLowerCase() === 'Home' ? '/' : `/#${link.toLowerCase()}`}
-                                className={`text-sm font-medium transition-colors hover:text-primary ${link === "Home" ? "text-primary" : "text-foreground/70"
-                                    }`}
-                            >
-                                {link}
-                            </a>
-                        ))}
-                    </nav>
-
-                    {/* Actions */}
-                    <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
-                            Sign in
-                        </Button>
-                        <Button
-                            size="sm"
-                            className="bg-primary text-white hover:bg-primary/90 rounded-full px-5"
-                        >
-                            Sign Up
-                        </Button>
-                        <Button variant="ghost" size="icon" className="lg:hidden">
-                            <IconMenu2 size={20} />
-                        </Button>
-                    </div>
+                    <button
+                      onClick={handleSignOut}
+                      id="nav-sign-out"
+                      className="w-full text-left px-4 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors"
+                    >
+                      Sign out
+                    </button>
+                  </div>
                 </div>
-            </header>
-        </>
-    )
+              )}
+            </div>
+          ) : (
+            /* Guest: show Sign In + Sign Up */
+            <>
+              <Link href="/login">
+                <Button variant="ghost" size="sm" className="hidden sm:inline-flex" id="nav-sign-in">
+                  Sign in
+                </Button>
+              </Link>
+              <Link href="/register">
+                <Button
+                  size="sm"
+                  className="bg-primary text-white hover:bg-primary/90 rounded-full px-5"
+                  id="nav-sign-up"
+                >
+                  Sign Up
+                </Button>
+              </Link>
+            </>
+          )}
+
+          {/* Mobile menu toggle */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setMobileOpen((v) => !v)}
+            id="nav-mobile-toggle"
+          >
+            {mobileOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
+          </Button>
+        </div>
+      </div>
+
+      {/* Mobile nav */}
+      {mobileOpen && (
+        <nav className="border-t border-border bg-white lg:hidden px-4 py-3 space-y-1">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+          {!user && (
+            <div className="pt-2 border-t border-border flex gap-2">
+              <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
+                <Button variant="outline" size="sm" className="w-full">Sign in</Button>
+              </Link>
+              <Link href="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
+                <Button size="sm" className="w-full bg-primary text-white hover:bg-primary/90">Sign up</Button>
+              </Link>
+            </div>
+          )}
+        </nav>
+      )}
+    </header>
+  );
 }

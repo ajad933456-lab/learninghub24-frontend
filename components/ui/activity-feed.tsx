@@ -1,0 +1,71 @@
+'use client';
+
+import {
+  IconUser,
+  IconChalkboard,
+  IconCheck,
+  IconX,
+  IconShoppingBag,
+  IconSearch,
+  IconCoin,
+  IconAlertCircle,
+  IconUserCheck,
+  IconUserX,
+} from '@tabler/icons-react';
+import type { ActivityLog, ActivityType } from '@/lib/types';
+
+const activityConfig: Record<
+  ActivityType,
+  { icon: React.ReactNode; color: string; bg: string }
+> = {
+  teacher_login:             { icon: <IconChalkboard size={14} />, color: 'text-blue-600', bg: 'bg-blue-100' },
+  student_login:             { icon: <IconUser size={14} />, color: 'text-indigo-600', bg: 'bg-indigo-100' },
+  teacher_registered:        { icon: <IconChalkboard size={14} />, color: 'text-green-600', bg: 'bg-green-100' },
+  student_registered:        { icon: <IconUser size={14} />, color: 'text-green-600', bg: 'bg-green-100' },
+  teacher_profile_submitted: { icon: <IconChalkboard size={14} />, color: 'text-amber-600', bg: 'bg-amber-100' },
+  teacher_approved:          { icon: <IconUserCheck size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
+  teacher_rejected:          { icon: <IconUserX size={14} />, color: 'text-red-600', bg: 'bg-red-100' },
+  query_posted:              { icon: <IconSearch size={14} />, color: 'text-violet-600', bg: 'bg-violet-100' },
+  query_unlocked:            { icon: <IconCoin size={14} />, color: 'text-yellow-600', bg: 'bg-yellow-100' },
+  payment_initiated:         { icon: <IconShoppingBag size={14} />, color: 'text-sky-600', bg: 'bg-sky-100' },
+  payment_success:           { icon: <IconCheck size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
+  payment_failed:            { icon: <IconX size={14} />, color: 'text-red-600', bg: 'bg-red-100' },
+  plan_purchased:            { icon: <IconShoppingBag size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
+  user_suspended:            { icon: <IconAlertCircle size={14} />, color: 'text-red-600', bg: 'bg-red-100' },
+  user_activated:            { icon: <IconCheck size={14} />, color: 'text-green-600', bg: 'bg-green-100' },
+};
+
+function timeAgo(date: string): string {
+  const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
+}
+
+export function ActivityFeedItem({ activity }: { activity: ActivityLog }) {
+  const config = activityConfig[activity.type] ?? {
+    icon: <IconUser size={14} />,
+    color: 'text-muted-foreground',
+    bg: 'bg-muted',
+  };
+
+  return (
+    <div className="flex items-start gap-3 py-3">
+      <div
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${config.bg} ${config.color}`}
+      >
+        {config.icon}
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm text-foreground leading-snug">{activity.description}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          {activity.actorName} · {timeAgo(activity.createdAt)}
+        </p>
+      </div>
+    </div>
+  );
+}
