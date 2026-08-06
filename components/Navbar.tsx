@@ -199,7 +199,7 @@ export default function Navbar() {
                   <div className="absolute right-0 top-11 z-50 w-48 rounded-xl border border-border bg-popover shadow-lg overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-150">
                     <div className="px-4 py-3 border-b border-border bg-muted/30">
                       <p className="text-sm font-semibold text-foreground truncate">{user.fullName}</p>
-                      00000000000      <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+                      <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
                     </div>
                     <div className="py-1">
                       <Link
