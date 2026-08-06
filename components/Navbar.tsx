@@ -1,8 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { IconBell, IconMenu2, IconX } from '@tabler/icons-react';
+import { IconBell, IconMenu2, IconLayoutDashboard, IconLogout, IconLogin, IconUserPlus } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -22,7 +31,6 @@ const navLinks = [
 export default function Navbar() {
   const { user, signOut, loading } = useAuth();
   const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotifs, setShowNotifs] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -191,7 +199,7 @@ export default function Navbar() {
                   <div className="absolute right-0 top-11 z-50 w-48 rounded-xl border border-border bg-popover shadow-lg overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-150">
                     <div className="px-4 py-3 border-b border-border bg-muted/30">
                       <p className="text-sm font-semibold text-foreground truncate">{user.fullName}</p>
-                      <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+                      00000000000      <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
                     </div>
                     <div className="py-1">
                       <Link
@@ -234,44 +242,61 @@ export default function Navbar() {
             </>
           )}
 
-          {/* Mobile menu toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            id="nav-mobile-toggle"
-          >
-            {mobileOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
-          </Button>
+          {/* Mobile menu dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              id="nav-mobile-toggle"
+              aria-label="Toggle navigation menu"
+              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted transition-colors touch-manipulation select-none focus:outline-none"
+            >
+              <IconMenu2 size={20} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              {/* Nav links */}
+              <DropdownMenuGroup>
+                {navLinks.map((link) => (
+                  <DropdownMenuItem key={link.label} render={<Link href={link.href} />}>
+                    {link.label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
+
+              <DropdownMenuSeparator />
+
+              {/* Auth actions */}
+              {user ? (
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="text-xs text-muted-foreground">{user.fullName}</DropdownMenuLabel>
+                  <DropdownMenuItem render={<Link href={`/${user.role}`} />}>
+                    <IconLayoutDashboard size={14} className="mr-2" />
+                    Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive"
+                    onClick={handleSignOut}
+                  >
+                    <IconLogout size={14} className="mr-2" />
+                    Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              ) : (
+                <DropdownMenuGroup>
+                  <DropdownMenuItem render={<Link href="/login" />}>
+                    <IconLogin size={14} className="mr-2" />
+                    Sign in
+                  </DropdownMenuItem>
+                  <DropdownMenuItem render={<Link href="/register" />}>
+                    <IconUserPlus size={14} className="mr-2" />
+                    Sign up
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
-      {/* Mobile nav */}
-      {mobileOpen && (
-        <nav className="border-t border-border bg-white lg:hidden px-4 py-3 space-y-1">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
-          {!user && (
-            <div className="pt-2 border-t border-border flex gap-2">
-              <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full">Sign in</Button>
-              </Link>
-              <Link href="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                <Button size="sm" className="w-full bg-primary text-white hover:bg-primary/90">Sign up</Button>
-              </Link>
-            </div>
-          )}
-        </nav>
-      )}
+
     </header>
   );
 }
