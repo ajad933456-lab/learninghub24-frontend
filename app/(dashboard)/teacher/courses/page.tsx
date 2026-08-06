@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 
 
 import { useEffect, useState } from 'react';
-import { IconPlus, IconLoader2, IconPencil, IconTrash } from '@tabler/icons-react';
+import { IconPlus, IconLoader2, IconPencil, IconTrash, IconEye, IconEyeOff } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { courseApi } from '@/lib/api';
@@ -25,9 +25,12 @@ export default function TeacherCoursesPage() {
   const [mode, setMode] = useState<'online' | 'offline' | 'both'>('online');
   const [cls, setCls] = useState('');
   const [language, setLanguage] = useState('English');
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [board, setBoard] = useState('');
+  const [isPublished, setIsPublished] = useState(false);
 
   useEffect(() => {
-    courseApi.list().then((res) => {
+    courseApi.getMyCourses().then((res) => {
       setCourses((res.data as { courses: Course[] }).courses ?? []);
     }).finally(() => setLoading(false));
   }, []);
@@ -37,11 +40,12 @@ export default function TeacherCoursesPage() {
     setSaving(true);
     setError('');
     try {
-      await courseApi.create({ title, subject, description, price: Number(price), mode, class: cls, language });
-      const res = await courseApi.list();
+      await courseApi.create({ title, subject, description, price: Number(price), mode, class: cls, language, thumbnailUrl, board, isPublished });
+      const res = await courseApi.getMyCourses();
       setCourses((res.data as { courses: Course[] }).courses ?? []);
       setShowForm(false);
       setTitle(''); setSubject(''); setDescription(''); setPrice('');
+      setThumbnailUrl(''); setBoard(''); setIsPublished(false);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Failed to create course');
     } finally {
@@ -53,6 +57,15 @@ export default function TeacherCoursesPage() {
     if (!confirm('Delete this course?')) return;
     await courseApi.remove(id);
     setCourses((prev) => prev.filter((c) => c._id !== id));
+  }
+
+  async function handleTogglePublish(id: string, currentStatus: boolean) {
+    try {
+      await courseApi.update(id, { isPublished: !currentStatus });
+      setCourses((prev) => prev.map((c) => c._id === id ? { ...c, isPublished: !currentStatus } : c));
+    } catch (err: unknown) {
+      alert('Failed to update course status');
+    }
   }
 
   return (
@@ -83,8 +96,16 @@ export default function TeacherCoursesPage() {
               <option value="offline">Offline</option>
               <option value="both">Both</option>
             </select>
+            <input id="course-board" type="text" value={board} onChange={(e) => setBoard(e.target.value)} placeholder="Board (e.g. CBSE)"
+              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+            <input id="course-thumbnail" type="url" value={thumbnailUrl} onChange={(e) => setThumbnailUrl(e.target.value)} placeholder="Thumbnail URL (Optional)"
+              className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             <textarea id="course-description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Course description"
               className="col-span-2 flex w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none" />
+            <div className="flex items-center gap-2 col-span-2">
+              <input id="course-published" type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" />
+              <label htmlFor="course-published" className="text-sm font-medium text-foreground">Publish immediately</label>
+            </div>
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
           <div className="flex gap-2">
@@ -109,7 +130,11 @@ export default function TeacherCoursesPage() {
               <div className="flex items-start justify-between">
                 <h3 className="font-semibold text-foreground text-sm">{c.title}</h3>
                 <div className="flex gap-1">
-                  <button onClick={() => handleDelete(c._id)} id={`btn-del-course-${c._id}`}
+                  <button onClick={() => handleTogglePublish(c._id, !!c.isPublished)} id={`btn-toggle-publish-${c._id}`} title={c.isPublished ? "Unpublish course" : "Publish course"}
+                    className="flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
+                    {c.isPublished ? <IconEyeOff size={13} /> : <IconEye size={13} />}
+                  </button>
+                  <button onClick={() => handleDelete(c._id)} id={`btn-del-course-${c._id}`} title="Delete course"
                     className="flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors">
                     <IconTrash size={13} />
                   </button>

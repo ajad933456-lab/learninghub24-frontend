@@ -6,10 +6,11 @@ export const dynamic = 'force-dynamic';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { IconBrandGoogle, IconSchool, IconLoader2 } from '@tabler/icons-react';
+import { IconLoader2 } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import type { User } from '@/lib/types';
+import Image from 'next/image';
 
 function getDashboardPath(user: User): string {
   if (user.profileStatus === 'pending_details') return `/setup/${user.role}`;
@@ -18,13 +19,12 @@ function getDashboardPath(user: User): string {
 }
 
 export default function LoginPage() {
-  const { signInWithEmail, signInWithGoogle } = useAuth();
+  const { signInWithEmail } = useAuth();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
 
   async function handleEmailLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -44,19 +44,6 @@ export default function LoginPage() {
     }
   }
 
-  async function handleGoogle() {
-    setError('');
-    setGoogleLoading(true);
-    try {
-      await signInWithGoogle();
-      router.replace('/auth-redirect');
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Google login failed';
-      setError(msg.replace('Firebase: ', ''));
-    } finally {
-      setGoogleLoading(false);
-    }
-  }
 
   return (
     <div className="w-full max-w-md">
@@ -66,7 +53,7 @@ export default function LoginPage() {
         <div className="text-center space-y-1">
           <div className="flex justify-center mb-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <IconSchool size={24} />
+              <Image src="/logo.jpeg" alt="Logo" height={60} width={60} />
             </div>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
@@ -75,30 +62,6 @@ export default function LoginPage() {
           <p className="text-sm text-muted-foreground">
             Sign in to your LearningHub24 account
           </p>
-        </div>
-
-        {/* Google */}
-        <Button
-          type="button"
-          variant="outline"
-          className="w-full gap-2"
-          onClick={handleGoogle}
-          disabled={googleLoading || loading}
-          id="btn-google-login"
-        >
-          {googleLoading ? (
-            <IconLoader2 size={18} className="animate-spin" />
-          ) : (
-            <IconBrandGoogle size={18} />
-          )}
-          Continue with Google
-        </Button>
-
-        {/* Divider */}
-        <div className="flex items-center gap-3">
-          <div className="flex-1 h-px bg-border" />
-          <span className="text-xs text-muted-foreground">or</span>
-          <div className="flex-1 h-px bg-border" />
         </div>
 
         {/* Email form */}
@@ -120,9 +83,14 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="login-password" className="text-sm font-medium text-foreground">
-              Password
-            </label>
+            <div className="flex items-center justify-between">
+              <label htmlFor="login-password" className="text-sm font-medium text-foreground">
+                Password
+              </label>
+              <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
+                Forgot password?
+              </Link>
+            </div>
             <input
               id="login-password"
               type="password"
@@ -144,7 +112,7 @@ export default function LoginPage() {
           <Button
             type="submit"
             className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-            disabled={loading || googleLoading}
+            disabled={loading}
             id="btn-email-login"
           >
             {loading ? (

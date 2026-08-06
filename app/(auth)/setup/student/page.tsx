@@ -10,7 +10,8 @@ import { Button } from '@/components/ui/button';
 import { SubjectPicker } from '@/components/ui/subject-picker';
 import { subjectApi, studentApi } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
-import type { SubjectCatalog, Board } from '@/lib/types';
+import type { SubjectCatalogResponse, Board } from '@/lib/types';
+import { catalogArrayToRecord } from '@/lib/types';
 
 const BOARDS: Board[] = ['CBSE', 'ICSE', 'State Board', 'IB', 'Cambridge', 'Other'];
 const MODES = ['online', 'offline', 'both'] as const;
@@ -37,8 +38,8 @@ export default function StudentSetupPage() {
 
   useEffect(() => {
     subjectApi.catalog().then((res) => {
-      const data = res.data as SubjectCatalog;
-      setCatalog(data.catalog);
+      const { classes } = res.data as SubjectCatalogResponse;
+      setCatalog(catalogArrayToRecord(classes));
     }).finally(() => setCatalogLoading(false));
   }, []);
 

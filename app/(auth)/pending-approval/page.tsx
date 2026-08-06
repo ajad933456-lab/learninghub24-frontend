@@ -4,12 +4,26 @@ export const dynamic = 'force-dynamic';
 
 
 import Link from 'next/link';
-import { IconClock, IconSchool, IconArrowRight } from '@tabler/icons-react';
+import { useRouter } from 'next/navigation';
+import { IconClock, IconArrowRight } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import { useEffect } from 'react';
 
 export default function PendingApprovalPage() {
-  const { signOut } = useAuth();
+  const { signOut, user } = useAuth();
+  const router = useRouter();
+
+  async function handleSignOut() {
+    await signOut();
+    router.push('/');
+  }
+
+  useEffect(() => {
+    if (user?.profileStatus === 'active') {
+      router.push(`/${user.role}`);
+    }
+  }, [user, router]);
 
   return (
     <div className="w-full max-w-md">
@@ -57,7 +71,7 @@ export default function PendingApprovalPage() {
           <Button
             variant="ghost"
             className="w-full text-muted-foreground"
-            onClick={signOut}
+            onClick={handleSignOut}
             id="btn-sign-out-pending"
           >
             Sign out

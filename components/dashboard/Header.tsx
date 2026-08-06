@@ -8,13 +8,19 @@ import {
   IconLogout,
   IconUser,
   IconChevronDown,
+  IconMenu2,
 } from '@tabler/icons-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { notificationApi } from '@/lib/api';
 import type { Notification } from '@/lib/types';
 
-export function DashboardHeader({ title }: { title?: string }) {
+interface DashboardHeaderProps {
+  title?: string;
+  onOpenMobileMenu?: () => void;
+}
+
+export function DashboardHeader({ title, onOpenMobileMenu }: DashboardHeaderProps) {
   const { user, signOut } = useAuth();
   const router = useRouter();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -25,7 +31,7 @@ export function DashboardHeader({ title }: { title?: string }) {
     notificationApi.list().then((res) => {
       const data = res.data as { notifications: Notification[] };
       setNotifications(data.notifications ?? []);
-    }).catch(() => {});
+    }).catch(() => { });
   }, []);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
@@ -40,10 +46,8 @@ export function DashboardHeader({ title }: { title?: string }) {
     : '?';
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-border bg-background px-6">
-      <h1 className="text-lg font-semibold text-foreground">{title}</h1>
-
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 backdrop-blur px-4 sm:px-6 shadow-sm">
+      <div className="flex items-center gap-2 sm:gap-3">
         {/* Notification bell */}
         <div className="relative">
           <button
@@ -53,15 +57,15 @@ export function DashboardHeader({ title }: { title?: string }) {
           >
             <IconBell size={18} />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground animate-pulse">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
           </button>
 
           {showNotifs && (
-            <div className="absolute right-0 top-11 z-50 w-80 rounded-xl border border-border bg-popover shadow-lg overflow-hidden">
-              <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <div className="absolute right-0 top-11 z-50 w-72 sm:w-80 rounded-xl border border-border bg-popover shadow-xl overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-150">
+              <div className="flex items-center justify-between border-b border-border px-4 py-3 bg-muted/30">
                 <p className="text-sm font-semibold text-foreground">Notifications</p>
                 {unreadCount > 0 && (
                   <button
@@ -69,7 +73,7 @@ export function DashboardHeader({ title }: { title?: string }) {
                       await notificationApi.markAllRead();
                       setNotifications((n) => n.map((notif) => ({ ...notif, isRead: true })));
                     }}
-                    className="text-xs text-primary hover:underline"
+                    className="text-xs font-medium text-primary hover:underline"
                   >
                     Mark all read
                   </button>
@@ -93,13 +97,13 @@ export function DashboardHeader({ title }: { title?: string }) {
                   ))
                 )}
               </div>
-              <div className="border-t border-border px-4 py-2">
+              <div className="border-t border-border px-4 py-2 bg-muted/20">
                 <Link
                   href={`/${user?.role}/notifications`}
-                  className="block text-center text-xs text-primary hover:underline py-1"
+                  className="block text-center text-xs font-medium text-primary hover:underline py-1"
                   onClick={() => setShowNotifs(false)}
                 >
-                  View all
+                  View all notifications
                 </Link>
               </div>
             </div>
@@ -111,30 +115,30 @@ export function DashboardHeader({ title }: { title?: string }) {
           <button
             id="btn-user-menu"
             onClick={() => { setShowUser((v) => !v); setShowNotifs(false); }}
-            className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 hover:bg-muted transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-border bg-background px-2.5 py-1.5 hover:bg-muted transition-colors"
           >
             <Avatar className="h-7 w-7">
-              <AvatarFallback className="text-xs bg-primary text-primary-foreground">
+              <AvatarFallback className="text-xs bg-primary text-primary-foreground font-bold">
                 {initials}
               </AvatarFallback>
             </Avatar>
             <span className="text-sm font-medium text-foreground hidden sm:block">
               {user?.fullName?.split(' ')[0] ?? 'Me'}
             </span>
-            <IconChevronDown size={14} className="text-muted-foreground" />
+            <IconChevronDown size={14} className="text-muted-foreground hidden sm:block" />
           </button>
 
           {showUser && (
-            <div className="absolute right-0 top-11 z-50 w-48 rounded-xl border border-border bg-popover shadow-lg overflow-hidden">
-              <div className="px-4 py-3 border-b border-border">
-                <p className="text-sm font-medium text-foreground truncate">{user?.fullName}</p>
+            <div className="absolute right-0 top-11 z-50 w-48 rounded-xl border border-border bg-popover shadow-xl overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-150">
+              <div className="px-4 py-3 border-b border-border bg-muted/30">
+                <p className="text-sm font-semibold text-foreground truncate">{user?.fullName}</p>
                 <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
               </div>
               <div className="py-1">
                 <Link
                   href={`/${user?.role}/profile`}
                   onClick={() => setShowUser(false)}
-                  className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors font-medium"
                 >
                   <IconUser size={15} />
                   My Profile
@@ -142,7 +146,7 @@ export function DashboardHeader({ title }: { title?: string }) {
                 <button
                   onClick={handleSignOut}
                   id="btn-sign-out"
-                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors"
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-destructive hover:bg-destructive/10 transition-colors font-medium"
                 >
                   <IconLogout size={15} />
                   Sign out

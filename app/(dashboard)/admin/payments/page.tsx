@@ -29,18 +29,18 @@ export default function AdminPaymentsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 className="text-xl font-bold text-foreground">All Payments</h2>
-        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-2 text-sm">
-          <span className="text-green-700 font-semibold">Total Revenue: ₹{Math.round(total / 100).toLocaleString('en-IN')}</span>
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-sm w-fit">
+          <span className="text-emerald-700 font-semibold">Total Revenue: ₹{Math.round(total / 100).toLocaleString('en-IN')}</span>
         </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-16"><IconLoader2 className="animate-spin text-primary" size={28} /></div>
       ) : (
-        <div className="rounded-xl border border-border overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="rounded-xl border border-border overflow-x-auto bg-card shadow-sm">
+          <table className="w-full min-w-[600px] text-sm">
             <thead className="bg-muted/40">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Teacher</th>

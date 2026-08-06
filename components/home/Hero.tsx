@@ -5,14 +5,14 @@ import { Button } from "../ui/button";
 const stats = [
     { icon: <IconUser size={28} />, value: "50K+", label: "Happy Students" },
     { icon: <IconStarFilled size={28} className="text-yellow-400" />, value: "4.8", label: "Average Rating" },
-    { icon: <IconBook size={28} />, value: "100+", label: "Courses Available" },
+    { icon: <IconBook size={28} />, value: "100+", label: "Courses" },
     { icon: <IconShieldCheck size={28} />, value: "100%", label: "Trusted Platform" },
 ];
 
 export default function Hero() {
     return (
         <>
-            <section className="relative overflow-hidden bg-white">
+            <section className="relative overflow-visible bg-white">
                 <div className="flex min-h-[480px] flex-col lg:flex-row">
                     {/* Left text column */}
                     <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-10 lg:max-w-[52%] lg:pl-[max(2rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-10">
@@ -57,18 +57,22 @@ export default function Hero() {
                     </div>
 
                     {/* Right image column — fills edge-to-edge with stats card overlapping bottom */}
-                    <div className="relative flex-1 lg:max-w-[48%]">
-                        <div className="h-[340px] w-full overflow-hidden bg-gradient-to-br from-green-50 to-emerald-100 lg:h-full lg:rounded-none">
+                    <div className="relative flex-1 items-center lg:max-w-[48%]">
+                        <div className="h-[340px] w-full overflow-visible lg:h-full lg:rounded-none">
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-0">
+                                <div className="h-[420px]  w-[420px] rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.45)_0%,rgba(16,185,129,0.3)_35%,rgba(59,130,246,0.15)_60%,transparent_80%)] blur-3xl" />
+                            </div>
+
                             <img
-                                src="https://placehold.co/900x600/dcfce7/166534?text=Students+Learning"
+                                src="header.png"
                                 alt="Students learning together"
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-cover z-20 relative drop-shadow-2xl rounded-3xl"
                             />
                         </div>
 
                         {/* Floating stats card — overlaps bottom of image */}
-                        <div className="absolute -bottom-[2.5rem] left-1/2 -translate-x-1/2 w-[90%] max-w-sm lg:left-auto lg:-bottom-[2rem] lg:right-6 lg:translate-x-0 lg:max-w-md">
-                            <div className="flex items-stretch rounded-2xl bg-white shadow-xl border border-gray-100 overflow-hidden">
+                        <div className="absolute z-30 -bottom-[2.5rem] w-full px-4 lg:bottom-[2rem] lg:px-14">
+                            <div className="flex items-stretch rounded-2xl bg-white shadow-xl border border-gray-100 overflow-hidden lg:ml-">
                                 {stats.map((s, i) => (
                                     <div
                                         key={s.label}

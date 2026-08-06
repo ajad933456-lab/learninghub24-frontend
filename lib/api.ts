@@ -6,7 +6,7 @@
  *   { success: boolean, message: string, data: T, errors: null | {...} }
  */
 
-import { getFirebaseAuth } from './firebase';
+import { auth } from './firebase';
 import type { ApiResponse } from './types';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:5000';
@@ -14,12 +14,16 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:5000'
 // ─── Token helper ─────────────────────────────────────────────────────────────
 
 async function getToken(): Promise<string | null> {
-  // getFirebaseAuth() is safe to call here — api.ts only runs in the browser
-  // (it's only imported by 'use client' components and called at runtime).
-  if (typeof window === 'undefined') return null;
-  const user = getFirebaseAuth().currentUser;
+  const user = auth.currentUser;
   if (!user) return null;
-  return user.getIdToken();
+  // Try the cached token first; if the SDK hasn't cached one yet (e.g. on
+  // first mount right after auth state restores), force-refresh to get a
+  // valid token so the Authorization header is never empty.
+  try {
+    return await user.getIdToken();
+  } catch {
+    return await user.getIdToken(/* forceRefresh */ true);
+  }
 }
 
 // ─── Core fetch wrapper ───────────────────────────────────────────────────────
@@ -60,8 +64,16 @@ async function request<T = unknown>(
   const json = (await res.json()) as ApiResponse<T>;
 
   if (!res.ok) {
+    let errorMessage = json.message ?? 'Something went wrong';
+    
+    // If backend provided detailed validation errors, surface them
+    if (json.errors && Array.isArray(json.errors) && json.errors.length > 0) {
+      // e.g. "Description must be at least 10 characters, Price is required"
+      errorMessage = json.errors.map((e: any) => e.message).join(', ');
+    }
+    
     // Surface the backend error message
-    throw new ApiError(json.message ?? 'Something went wrong', res.status, json);
+    throw new ApiError(errorMessage, res.status, json);
   }
 
   return json;
@@ -125,6 +137,9 @@ export const authApi = {
   me() {
     return api.get('/auth/me');
   },
+  verifyEmail() {
+    return api.post('/auth/verify-email');
+  },
 };
 
 export const studentApi = {
@@ -144,7 +159,7 @@ export const teacherApi = {
     return api.post('/teachers/profile', data);
   },
   getCredits() {
-    return api.get('/teachers/credits');
+    return api.get<{ balance: number }>('/teachers/credits');
   },
 };
 
@@ -171,6 +186,9 @@ export const queryApi = {
   unlock(id: string) {
     return api.post(`/queries/${id}/unlock`);
   },
+  unlocked() {
+    return api.get('/queries/unlocked');
+  },
 };
 
 export const planApi = {
@@ -180,8 +198,8 @@ export const planApi = {
 };
 
 export const paymentApi = {
-  createOrder(planId: string) {
-    return api.post('/payments/create-order', { planId });
+  createOrder(payload: { paymentType?: 'plan'; planId: string } | { paymentType: 'custom'; customAmount: number; email: string; number: string; fullName: string }) {
+    return api.post('/payments/create-order', payload);
   },
   verify(payload: {
     razorpayOrderId: string;
@@ -224,6 +242,9 @@ export const courseApi = {
   getOne(id: string) {
     return api.get(`/courses/${id}`, { auth: false });
   },
+  getMyCourses() {
+    return api.get('/courses/my');
+  },
   create(data: unknown) {
     return api.post('/courses', data);
   },
@@ -258,9 +279,15 @@ export const adminApi = {
   rejectTeacher(id: string, reason: string) {
     return api.patch(`/admin/teachers/${id}/reject`, { reason });
   },
+  adjustTeacherCredits(id: string, data: { delta: number; reason: string }) {
+    return api.patch(`/admin/teachers/${id}/credits`, data);
+  },
   users(params?: Record<string, string>) {
     const qs = params ? '?' + new URLSearchParams(params).toString() : '';
     return api.get(`/admin/users${qs}`);
+  },
+  getUserById(id: string) {
+    return api.get(`/admin/users/${id}`);
   },
   toggleUserStatus(id: string) {
     return api.patch(`/admin/users/${id}/toggle-status`);

@@ -138,11 +138,10 @@ export function SubjectPicker({
                     type="button"
                     onClick={() => toggleSubject(cls, subject)}
                     id={`btn-subject-${cls.replace(/\s+/g, '-')}-${subject.replace(/\s+/g, '-')}`}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-                      active
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-primary'
-                    }`}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${active
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-primary'
+                      }`}
                   >
                     {subject}
                   </button>

@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/button';
 import { SubjectPicker } from '@/components/ui/subject-picker';
 import { subjectApi, studentApi } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
-import type { SubjectCatalog, StudentProfile, Board } from '@/lib/types';
+import type { SubjectCatalogResponse, StudentProfile, Board } from '@/lib/types';
+import { catalogArrayToRecord } from '@/lib/types';
 
 const BOARDS: Board[] = ['CBSE', 'ICSE', 'State Board', 'IB', 'Cambridge', 'Other'];
 const MODES = ['online', 'offline', 'both'] as const;
@@ -34,7 +35,7 @@ export default function StudentProfilePage() {
   useEffect(() => {
     Promise.all([subjectApi.catalog(), studentApi.getProfile()])
       .then(([catRes, profRes]) => {
-        setCatalog((catRes.data as SubjectCatalog).catalog);
+        setCatalog(catalogArrayToRecord((catRes.data as SubjectCatalogResponse).classes));
         const p = profRes.data as { profile: StudentProfile };
         if (p?.profile) {
           const prof = p.profile;

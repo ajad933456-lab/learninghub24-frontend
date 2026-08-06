@@ -70,7 +70,7 @@ LearningHub24 uses **Firebase Authentication** on the client-side and **Firebase
 ```
 Client (Frontend)
     │
-    ├─ Signs in via Firebase (email/password, Google, etc.)
+    ├─ Signs in via Firebase (email/password, etc.)
     │
     ├─ Receives Firebase ID Token (JWT)
     │

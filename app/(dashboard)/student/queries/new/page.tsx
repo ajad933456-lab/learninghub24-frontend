@@ -10,7 +10,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { SubjectPicker } from '@/components/ui/subject-picker';
 import { subjectApi, queryApi } from '@/lib/api';
-import type { SubjectCatalog, Board, PreferredMode } from '@/lib/types';
+import type { SubjectCatalogResponse, Board, PreferredMode } from '@/lib/types';
+import { catalogArrayToRecord } from '@/lib/types';
 
 const BOARDS: (Board | '')[] = ['', 'CBSE', 'ICSE', 'State Board', 'IB', 'Cambridge', 'Other'];
 const MODES: PreferredMode[] = ['online', 'offline', 'both'];
@@ -33,7 +34,8 @@ export default function NewQueryPage() {
 
   useEffect(() => {
     subjectApi.catalog().then((res) => {
-      setCatalog((res.data as SubjectCatalog).catalog);
+      const { classes } = res.data as SubjectCatalogResponse;
+      setCatalog(catalogArrayToRecord(classes));
     }).finally(() => setCatalogLoading(false));
   }, []);
 

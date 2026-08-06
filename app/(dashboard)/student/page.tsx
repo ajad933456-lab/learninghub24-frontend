@@ -46,15 +46,15 @@ export default function StudentDashboard() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           { label: 'Total Queries', value: queries.length, color: 'text-primary' },
-          { label: 'Open', value: open.length, color: 'text-green-600' },
-          { label: 'Closed', value: queries.filter((q) => q.status === 'closed').length, color: 'text-muted-foreground' },
+          { label: 'Open Queries', value: open.length, color: 'text-emerald-600' },
+          { label: 'Closed Queries', value: queries.filter((q) => q.status === 'closed').length, color: 'text-muted-foreground' },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-border bg-card p-4">
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
-            <p className={`text-2xl font-bold mt-1 ${stat.color}`}>{stat.value}</p>
+          <div key={stat.label} className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>
+            <p className={`text-3xl font-extrabold tracking-tight ${stat.color}`}>{stat.value}</p>
           </div>
         ))}
       </div>
@@ -66,7 +66,7 @@ export default function StudentDashboard() {
             <IconClipboardList size={18} className="text-primary" />
             Recent Queries
           </h3>
-          <Link href="/student/queries" className="flex items-center gap-1 text-sm text-primary hover:underline">
+          <Link href="/student/queries" className="flex items-center gap-1 text-xs sm:text-sm font-medium text-primary hover:underline">
             View all <IconArrowRight size={14} />
           </Link>
         </div>
@@ -76,10 +76,10 @@ export default function StudentDashboard() {
             <IconLoader2 className="animate-spin text-primary" size={24} />
           </div>
         ) : queries.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border p-8 text-center">
+          <div className="rounded-2xl border border-dashed border-border p-8 text-center">
             <p className="text-muted-foreground text-sm">No queries yet. Post one to find a tutor!</p>
             <Link href="/student/queries/new">
-              <Button size="sm" className="mt-3 bg-primary text-primary-foreground hover:bg-primary/90 gap-1.5" id="btn-post-first-query">
+              <Button size="sm" className="mt-3 bg-primary text-primary-foreground hover:bg-primary/90 gap-1.5 shadow-sm" id="btn-post-first-query">
                 <IconPlus size={14} />
                 Post query
               </Button>
@@ -88,22 +88,22 @@ export default function StudentDashboard() {
         ) : (
           <div className="space-y-3">
             {queries.slice(0, 5).map((q) => (
-              <div key={q._id} className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
-                <div className="space-y-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">{q.title}</p>
-                  <div className="flex gap-2">
+              <div key={q._id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm hover:border-primary/30 transition-all">
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-sm font-semibold text-foreground truncate">{q.title}</p>
+                  <div className="flex flex-wrap gap-2">
                     <Badge variant="secondary" className="text-xs">{q.subject}</Badge>
                     <Badge variant="outline" className="text-xs">{q.class}</Badge>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 ml-3">
-                  <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
-                    q.status === 'open' ? 'border-green-200 bg-green-100 text-green-700' :
+                <div className="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 pt-2 sm:pt-0 border-border">
+                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                    q.status === 'open' ? 'border-emerald-200 bg-emerald-100 text-emerald-700' :
                     q.status === 'closed' ? 'border-gray-200 bg-gray-100 text-gray-600' :
-                    'border-red-200 bg-red-100 text-red-700'
+                    'border-rose-200 bg-rose-100 text-rose-700'
                   }`}>{q.status}</span>
                   <Link href={`/student/queries/${q._id}/edit`}>
-                    <Button variant="ghost" size="sm" id={`btn-edit-query-${q._id}`}>Edit</Button>
+                    <Button variant="outline" size="sm" id={`btn-edit-query-${q._id}`}>Edit</Button>
                   </Link>
                 </div>
               </div>

@@ -7,7 +7,8 @@ import { useEffect, useState } from 'react';
 import { IconLoader2, IconPlus, IconTrash, IconX, IconPencil } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { adminApi } from '@/lib/api';
-import type { SubjectCatalog } from '@/lib/types';
+import type { SubjectCatalogResponse } from '@/lib/types';
+import { catalogArrayToRecord } from '@/lib/types';
 
 export default function AdminSubjectsPage() {
   const [catalog, setCatalog] = useState<Record<string, string[]>>({});
@@ -23,8 +24,8 @@ export default function AdminSubjectsPage() {
 
   useEffect(() => {
     adminApi.subjects().then((res) => {
-      const data = res.data as { catalog: SubjectCatalog };
-      setCatalog(data.catalog?.catalog ?? {});
+      const { classes } = res.data as SubjectCatalogResponse;
+      setCatalog(catalogArrayToRecord(classes));
     }).finally(() => setLoading(false));
   }, []);
 

@@ -21,7 +21,7 @@ export default function TeacherCreditsPage() {
       paymentApi.myPayments(),
       paymentApi.creditHistory(),
     ]).then(([credRes, payRes, txRes]) => {
-      setCredits((credRes.data as { enquiryCreditsBalance: number }).enquiryCreditsBalance);
+      setCredits((credRes.data.balance as number));
       setPayments((payRes.data as { payments: Payment[] }).payments ?? []);
       setTransactions((txRes.data as { transactions: EnquiryTransaction[] }).transactions ?? []);
     }).finally(() => setLoading(false));
@@ -52,9 +52,8 @@ export default function TeacherCreditsPage() {
             key={t}
             onClick={() => setTab(t)}
             id={`tab-${t}`}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium transition-colors ${
-              tab === t ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
-            }`}
+            className={`flex-1 rounded-lg py-2 text-sm font-medium transition-colors ${tab === t ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+              }`}
           >
             {t === 'ledger' ? 'Credit Ledger' : 'Payment History'}
           </button>
@@ -64,25 +63,25 @@ export default function TeacherCreditsPage() {
       {loading ? (
         <div className="flex justify-center py-8"><IconLoader2 className="animate-spin text-primary" size={28} /></div>
       ) : tab === 'ledger' ? (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {transactions.length === 0 ? (
             <p className="text-center text-muted-foreground text-sm py-8">No credit transactions yet.</p>
           ) : (
             transactions.map((tx) => (
-              <div key={tx._id} className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
-                <div className="flex items-center gap-3">
-                  <div className={`flex h-9 w-9 items-center justify-center rounded-full ${tx.type === 'credit' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+              <div key={tx._id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-sm">
+                <div className="flex items-start sm:items-center gap-3">
+                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${tx.type === 'credit' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                     {tx.type === 'credit' ? <IconArrowUp size={16} /> : <IconArrowDown size={16} />}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground">{tx.description}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm font-semibold text-foreground">{tx.description}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {new Date(tx.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className={`text-sm font-bold ${tx.type === 'credit' ? 'text-green-700' : 'text-red-700'}`}>
+                <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border">
+                  <p className={`text-sm font-extrabold ${tx.type === 'credit' ? 'text-emerald-700' : 'text-rose-700'}`}>
                     {tx.type === 'credit' ? '+' : '-'}{tx.credits}
                   </p>
                   <p className="text-xs text-muted-foreground">Balance: {tx.balanceAfter}</p>
@@ -92,7 +91,7 @@ export default function TeacherCreditsPage() {
           )}
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {payments.length === 0 ? (
             <p className="text-center text-muted-foreground text-sm py-8">No payments yet.</p>
           ) : (
@@ -100,25 +99,24 @@ export default function TeacherCreditsPage() {
               const plan = payment.plan as Plan;
               const priceINR = Math.round(payment.amount / 100);
               return (
-                <div key={payment._id} className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
+                <div key={payment._id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-sm">
                   <div>
-                    <p className="text-sm font-medium text-foreground">
+                    <p className="text-sm font-semibold text-foreground">
                       {typeof plan === 'object' ? plan.name : 'Plan'} Plan
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {typeof plan === 'object' ? `${plan.credits} credits · ` : ''}
                       {payment.paidAt
                         ? new Date(payment.paidAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                         : new Date(payment.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border">
                     <p className="text-sm font-bold text-foreground">₹{priceINR}</p>
-                    <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
-                      payment.status === 'paid' ? 'border-green-200 bg-green-100 text-green-700' :
-                      payment.status === 'failed' ? 'border-red-200 bg-red-100 text-red-700' :
-                      'border-gray-200 bg-gray-100 text-gray-600'
-                    }`}>{payment.status}</span>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${payment.status === 'paid' ? 'border-emerald-200 bg-emerald-100 text-emerald-700' :
+                      payment.status === 'failed' ? 'border-rose-200 bg-rose-100 text-rose-700' :
+                        'border-gray-200 bg-gray-100 text-gray-600'
+                      }`}>{payment.status}</span>
                   </div>
                 </div>
               );

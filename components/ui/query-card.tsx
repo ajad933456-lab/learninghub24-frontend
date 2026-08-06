@@ -33,18 +33,18 @@ export function QueryCard({ query, isOwn, onUnlockSuccess, onInsufficientCredits
   const [unlockedContact, setUnlockedContact] = useState<{ fullName: string; email: string; phone: string } | null>(null);
   const isUnlocked = query.isUnlocked || !!unlockedContact;
 
-  const studentDisplay =
-    typeof query.student === 'object' && query.student !== null
-      ? (query.student as User).fullName
-      : 'Student';
+  const studentObj = typeof query.student === 'object' && query.student !== null ? (query.student as User) : null;
+  const studentDisplay = studentObj?.fullName ?? 'Student';
+  const displayContact = unlockedContact ?? (query.isUnlocked ? studentObj : null);
 
   async function handleUnlock() {
     setUnlocking(true);
     try {
       const res = await queryApi.unlock(query._id);
-      const data = res.data as { student: { fullName: string; email: string; phone: string } };
-      setUnlockedContact(data.student);
-      onUnlockSuccess?.(query._id, data.student);
+      const data = res.data as { query: { student: { fullName: string; email: string; phone: string } } };
+      setUnlockedContact(data.query.student);
+      console.log("student", data.query.student)
+      onUnlockSuccess?.(query._id, data.query.student);
     } catch (err) {
       if (err instanceof ApiError && err.isInsufficientCredits) {
         onInsufficientCredits?.();
@@ -92,6 +92,12 @@ export function QueryCard({ query, isOwn, onUnlockSuccess, onInsufficientCredits
           {query.city}
         </span>
         <span className="flex items-center gap-1">
+          {query.budget == 0 && (
+            <>
+              <IconCurrencyRupee size={12} />
+              <span>Not Disclosed</span>
+            </>
+          )}
           <IconCurrencyRupee size={12} />
           {query.budget}/hr
         </span>
@@ -104,18 +110,18 @@ export function QueryCard({ query, isOwn, onUnlockSuccess, onInsufficientCredits
       {/* Student info / unlock section */}
       {!isOwn && (
         <div className="border-t border-border pt-4">
-          {isUnlocked || unlockedContact ? (
+          {isUnlocked || displayContact ? (
             <div className="rounded-lg bg-green-50 border border-green-200 p-3 space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-green-700">
                 <IconLockOpen size={14} />
                 Contact Revealed
               </div>
-              <p className="text-sm font-medium text-foreground">{unlockedContact?.fullName ?? studentDisplay}</p>
-              {unlockedContact?.email && (
-                <p className="text-xs text-muted-foreground">{unlockedContact.email}</p>
+              <p className="text-sm font-medium text-foreground">{displayContact?.fullName ?? studentDisplay}</p>
+              {displayContact?.email && (
+                <p className="text-xs text-muted-foreground">{displayContact.email}</p>
               )}
-              {unlockedContact?.phone && (
-                <p className="text-xs text-muted-foreground">{unlockedContact.phone}</p>
+              {displayContact?.phone && (
+                <p className="text-xs text-muted-foreground">{displayContact.phone}</p>
               )}
             </div>
           ) : (

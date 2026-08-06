@@ -95,7 +95,7 @@ export default function AdminQueriesPage() {
                       className="gap-1.5"
                     >
                       {moderatingId === q._id && <IconLoader2 size={12} className="animate-spin" />}
-                      Moderate
+                      Suspend
                     </Button>
                   )}
                   {q.status === 'moderated' && (

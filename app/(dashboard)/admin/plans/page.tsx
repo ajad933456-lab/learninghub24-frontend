@@ -105,8 +105,8 @@ export default function AdminPlansPage() {
       {loading ? (
         <div className="flex justify-center py-16"><IconLoader2 className="animate-spin text-primary" size={28} /></div>
       ) : (
-        <div className="rounded-xl border border-border overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="rounded-xl border border-border overflow-x-auto bg-card shadow-sm">
+          <table className="w-full min-w-[500px] text-sm">
             <thead className="bg-muted/40">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Name</th>

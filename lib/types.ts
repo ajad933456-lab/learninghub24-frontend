@@ -13,6 +13,7 @@ export interface User {
   _id: string;
   uid: string;
   email: string;
+  isEmailVerified: boolean;
   fullName: string;
   phone: string;
   role: UserRole;
@@ -67,12 +68,26 @@ export interface StudentProfile {
 
 // ─── SubjectCatalog ───────────────────────────────────────────────────────────
 
-export interface SubjectCatalog {
+/** One class entry returned by GET /api/subjects */
+export interface SubjectCatalogItem {
   _id: string;
-  catalog: Record<string, string[]>;
-  updatedBy?: string | User;
+  name: string;
+  subjects: string[];
   createdAt: string;
   updatedAt: string;
+}
+
+/** The full response from GET /api/subjects — data.classes is the array of entries */
+export interface SubjectCatalogResponse {
+  classes: SubjectCatalogItem[];
+}
+
+/**
+ * Converts the API array to the Record<className, subjects[]> shape
+ * expected by SubjectPicker and all form state.
+ */
+export function catalogArrayToRecord(items: SubjectCatalogItem[]): Record<string, string[]> {
+  return Object.fromEntries(items.map((item) => [item.name, item.subjects]));
 }
 
 // ─── Query ────────────────────────────────────────────────────────────────────
@@ -205,16 +220,15 @@ export type ActivityType =
   | 'payment_failed'
   | 'plan_purchased'
   | 'user_suspended'
-  | 'user_activated';
+  | 'user_activated'
+  | 'query_created'
+  | 'payment_made'
+  | 'credits_adjusted';
 
 export interface ActivityLog {
   _id: string;
-  actor: string | User;
-  actorRole: 'teacher' | 'student' | 'admin';
-  actorName: string;
-  actorEmail: string;
   type: ActivityType;
-  description: string;
+  message: string;
   metadata?: Record<string, unknown>;
   createdAt: string;
   updatedAt: string;
@@ -277,12 +291,30 @@ export interface PaginatedResponse<T> {
 // ─── Admin Stats ──────────────────────────────────────────────────────────────
 
 export interface AdminStats {
-  totalUsers: number;
-  totalStudents: number;
-  totalTeachers: number;
-  pendingTeachers: number;
-  totalQueries: number;
-  openQueries: number;
-  totalPayments: number;
-  totalRevenue: number;
+  users: {
+    total: number;
+    students: number;
+    teachers: number;
+  };
+  teachers: {
+    pending: number;
+    active: number;
+  };
+  queries: {
+    total: number;
+    open: number;
+  };
+  courses: {
+    total: number;
+    published: number;
+  };
+  reviews: {
+    total: number;
+  };
+  revenue: {
+    totalPaise: number;
+    totalINR: number;
+  };
 }
+
+

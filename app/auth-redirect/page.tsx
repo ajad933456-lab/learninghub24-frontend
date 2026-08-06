@@ -27,6 +27,11 @@ export default function AuthRedirectPage() {
       return;
     }
 
+    if (!user.isActive) {
+      router.replace('/suspended');
+      return;
+    }
+
     switch (user.profileStatus) {
       case 'pending_details':
         router.replace(`/setup/${user.role}`);

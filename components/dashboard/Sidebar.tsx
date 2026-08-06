@@ -39,6 +39,7 @@ const navByRole: Record<UserRole, NavItem[]> = {
   teacher: [
     { href: '/teacher', label: 'Dashboard', icon: <IconHome size={18} /> },
     { href: '/teacher/queries', label: 'Browse Queries', icon: <IconSearch size={18} /> },
+    { href: '/teacher/queries/unlocked', label: 'Unlocked Queries', icon: <IconClipboardList size={18} /> },
     { href: '/teacher/plans', label: 'Buy Credits', icon: <IconCreditCard size={18} /> },
     { href: '/teacher/credits', label: 'Credit History', icon: <IconCoin size={18} /> },
     { href: '/teacher/courses', label: 'My Courses', icon: <IconBook size={18} /> },
@@ -57,29 +58,49 @@ const navByRole: Record<UserRole, NavItem[]> = {
   ],
 };
 
-export function Sidebar({ role }: { role: UserRole }) {
+import { IconX } from '@tabler/icons-react';
+
+interface SidebarProps {
+  role: UserRole;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+}
+
+export function Sidebar({ role, mobileOpen = false, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
   const items = navByRole[role] ?? [];
 
-  return (
-    <aside className="flex h-full w-60 flex-col border-r border-border bg-sidebar">
+  const navContent = (
+    <div className="flex h-full w-64 flex-col border-r border-border bg-sidebar">
       {/* Logo */}
-      <div className="flex h-16 items-center gap-2.5 border-b border-border px-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-          <IconSchool size={18} />
+      <div className="flex h-16 items-center justify-between border-b border-border px-4">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <IconSchool size={18} />
+          </div>
+          <div className="leading-tight">
+            <p className="text-sm font-black tracking-tight text-foreground">
+              LEARNING<span className="text-primary">HUB</span>24
+            </p>
+            <p className="text-[9px] font-medium tracking-widest text-muted-foreground uppercase">
+              {role} portal
+            </p>
+          </div>
         </div>
-        <div className="leading-tight">
-          <p className="text-sm font-black tracking-tight text-foreground">
-            LEARNING<span className="text-primary">HUB</span>24
-          </p>
-          <p className="text-[9px] font-medium tracking-widest text-muted-foreground uppercase">
-            {role} portal
-          </p>
-        </div>
+
+        {/* Mobile close button */}
+        {onCloseMobile && (
+          <button
+            onClick={onCloseMobile}
+            className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            <IconX size={18} />
+          </button>
+        )}
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-0.5">
+      <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
         {items.map((item) => {
           const isActive =
             item.href === `/${role}`
@@ -90,10 +111,11 @@ export function Sidebar({ role }: { role: UserRole }) {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => onCloseMobile?.()}
               id={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-sidebar-primary text-sidebar-primary-foreground'
+                  ? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-sm font-semibold'
                   : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
               }`}
             >
@@ -106,11 +128,35 @@ export function Sidebar({ role }: { role: UserRole }) {
 
       {/* Role badge */}
       <div className="border-t border-border p-4">
-        <div className="flex items-center gap-2 rounded-lg bg-sidebar-accent px-3 py-2">
-          <IconShield size={14} className="text-primary" />
-          <span className="text-xs font-medium text-muted-foreground capitalize">{role} account</span>
+        <div className="flex items-center gap-2.5 rounded-lg bg-sidebar-accent px-3 py-2.5">
+          <IconShield size={16} className="text-primary" />
+          <span className="text-xs font-semibold text-muted-foreground capitalize">{role} Account</span>
         </div>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex h-full shrink-0">
+        {navContent}
+      </aside>
+
+      {/* Mobile Drawer Overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex">
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"
+            onClick={onCloseMobile}
+          />
+          {/* Drawer content */}
+          <div className="relative z-10 flex h-full max-w-xs w-full flex-col bg-sidebar shadow-2xl animate-in slide-in-from-left duration-200">
+            {navContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }
