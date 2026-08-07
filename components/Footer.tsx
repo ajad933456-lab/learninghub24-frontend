@@ -121,7 +121,7 @@ export default function Footer() {
                     <div className="sm:col-span-2 md:col-span-3 lg:col-span-2 space-y-4">
                         <Link href="/" className="inline-flex items-center gap-2.5">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shadow-sm">
-                                <IconSchool size={22} />
+                                <img src="/logo.jpeg" alt="Logo" className="rounded-full" />
                             </div>
                             <div className="leading-tight">
                                 <p className="text-base font-black tracking-tight text-white">

@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StickyWhatsapp from "@/components/StickyWhatsapp";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' });
@@ -38,6 +39,7 @@ export default function RootLayout({
         <AuthProvider>
           <Navbar />
           {children}
+          <StickyWhatsapp />
           <Footer />
         </AuthProvider>
       </body>
