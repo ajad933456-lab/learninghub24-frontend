@@ -20,10 +20,10 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { notificationApi } from '@/lib/api';
 import type { Notification } from '@/lib/types';
 
-const navLinks = [
+export const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Courses', href: '/#courses' },
-  { label: 'Tutors', href: '/#tutors' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Find Tutors', href: '/#tutors' },
   { label: 'About Us', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ];
@@ -85,7 +85,7 @@ export default function Navbar() {
 
         {/* Desktop nav links */}
         <nav className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
+          {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
@@ -254,7 +254,7 @@ export default function Navbar() {
             <DropdownMenuContent align="end" className="w-56">
               {/* Nav links */}
               <DropdownMenuGroup>
-                {navLinks.map((link) => (
+                {NAV_LINKS.map((link) => (
                   <DropdownMenuItem key={link.label} render={<Link href={link.href} />}>
                     {link.label}
                   </DropdownMenuItem>

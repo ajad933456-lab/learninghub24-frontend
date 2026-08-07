@@ -4,9 +4,10 @@ export const dynamic = 'force-dynamic';
 
 
 import { useEffect, useState } from 'react';
-import { IconCoin, IconLoader2, IconArrowUp, IconArrowDown } from '@tabler/icons-react';
+import { IconCoin, IconLoader2, IconArrowUp, IconArrowDown, IconEye } from '@tabler/icons-react';
 import { teacherApi, paymentApi } from '@/lib/api';
 import type { Payment, EnquiryTransaction, Plan } from '@/lib/types';
+import { PaymentDetailsModal } from '@/components/ui/payment-details-modal';
 
 export default function TeacherCreditsPage() {
   const [credits, setCredits] = useState<number | null>(null);
@@ -14,6 +15,7 @@ export default function TeacherCreditsPage() {
   const [transactions, setTransactions] = useState<EnquiryTransaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'ledger' | 'payments'>('ledger');
+  const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -101,8 +103,8 @@ export default function TeacherCreditsPage() {
               return (
                 <div key={payment._id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-sm">
                   <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {typeof plan === 'object' ? plan.name : 'Plan'} Plan
+                    <p className="text-sm font-semibold text-foreground flex items-center gap-2">
+                      {typeof plan === 'object' ? plan.name : payment.paymentType === 'custom' ? 'Custom' : 'Plan'} Payment
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {typeof plan === 'object' ? `${plan.credits} credits · ` : ''}
@@ -111,12 +113,21 @@ export default function TeacherCreditsPage() {
                         : new Date(payment.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </p>
                   </div>
-                  <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border">
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border gap-2 sm:gap-1">
                     <p className="text-sm font-bold text-foreground">₹{priceINR}</p>
-                    <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${payment.status === 'paid' ? 'border-emerald-200 bg-emerald-100 text-emerald-700' :
-                      payment.status === 'failed' ? 'border-rose-200 bg-rose-100 text-rose-700' :
-                        'border-gray-200 bg-gray-100 text-gray-600'
-                      }`}>{payment.status}</span>
+                    <div className="flex items-center gap-2">
+                      <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${payment.status === 'paid' ? 'border-emerald-200 bg-emerald-100 text-emerald-700' :
+                        payment.status === 'failed' ? 'border-rose-200 bg-rose-100 text-rose-700' :
+                          'border-gray-200 bg-gray-100 text-gray-600'
+                        }`}>{payment.status}</span>
+                      <button
+                        onClick={() => setSelectedPayment(payment)}
+                        className="inline-flex items-center justify-center rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                        title="View Details"
+                      >
+                        <IconEye size={16} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -124,6 +135,12 @@ export default function TeacherCreditsPage() {
           )}
         </div>
       )}
+
+      <PaymentDetailsModal
+        payment={selectedPayment}
+        open={!!selectedPayment}
+        onOpenChange={(open) => !open && setSelectedPayment(null)}
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { IconBook, IconChevronRight, IconDeviceDesktop, IconSchool, IconTrendingUp } from "@tabler/icons-react";
+import Link from "next/link";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
@@ -9,7 +10,6 @@ const courses = [
         icon: <IconSchool size={36} className="text-primary" />,
         title: "School Courses",
         subtitle: "Class 10th – 12th",
-        tags: ["CBSE", "ICSE", "State"],
         count: "120+ Courses",
         countColor: "bg-primary",
         bg: "bg-blue-50",
@@ -50,9 +50,9 @@ export default function ExploreTopCourses() {
                         <h2 className="text-2xl font-black text-foreground">
                             Explore <span className="text-primary">Top Courses</span>
                         </h2>
-                        <a href="#" className="flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                        <Link href="/courses" className="flex items-center gap-1 text-sm font-medium text-primary hover:underline">
                             View All Courses <IconChevronRight size={16} />
-                        </a>
+                        </Link>
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,11 +73,7 @@ export default function ExploreTopCourses() {
                                     <div>
                                         <h3 className="font-bold text-foreground leading-snug">{course.title}</h3>
                                         <p className="mt-0.5 text-xs text-muted-foreground">{course.subtitle}</p>
-                                        {course.tags && (
-                                            <p className="mt-1 text-[11px] text-muted-foreground">
-                                                {course.tags.join(" | ")}
-                                            </p>
-                                        )}
+
                                     </div>
                                     <Button
                                         size="sm"

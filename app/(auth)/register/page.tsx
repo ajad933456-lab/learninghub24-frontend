@@ -31,6 +31,12 @@ export default function RegisterPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+
+    if (phone && phone.replace(/\D/g, '').length < 10) {
+      setError('Phone number must contain at least 10 digits.');
+      return;
+    }
+
     setLoading(true);
     try {
       await signUpWithEmail(email, password, role, fullName, phone);
@@ -109,6 +115,7 @@ export default function RegisterPage() {
                 id="reg-phone"
                 type="tel"
                 value={phone}
+                minLength={10}
                 maxLength={13}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98765 43210"

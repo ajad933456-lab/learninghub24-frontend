@@ -16,7 +16,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { IconLoader2 } from '@tabler/icons-react';
 
 export default function AuthRedirectPage() {
-  const { user, loading } = useAuth();
+  const { user, firebaseUser, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -32,6 +32,13 @@ export default function AuthRedirectPage() {
       return;
     }
 
+    // Step 2: email must be verified before anything else
+    if (!firebaseUser?.emailVerified) {
+      router.replace('/verify-email');
+      return;
+    }
+
+    // Step 3: profile setup / approval
     switch (user.profileStatus) {
       case 'pending_details':
         router.replace(`/setup/${user.role}`);
@@ -45,7 +52,7 @@ export default function AuthRedirectPage() {
         router.replace(`/${user.role}`);
         break;
     }
-  }, [user, loading, router]);
+  }, [user, firebaseUser, loading, router]);
 
   return (
     <div className="min-h-screen flex items-center justify-center">

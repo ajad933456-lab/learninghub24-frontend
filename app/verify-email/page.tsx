@@ -13,17 +13,25 @@ export default function VerifyEmailPage() {
   const [message, setMessage] = useState({ text: '', type: '' });
   const [cooldown, setCooldown] = useState(0);
 
-  // If already verified, redirect away
+  // If already verified, redirect to the correct next step in the flow
   useEffect(() => {
     if (!loading && firebaseUser?.emailVerified && user) {
+      const continueFlow = () => {
+        if (!user.isActive) {
+          router.replace('/suspended');
+        } else if (user.profileStatus === 'pending_details') {
+          router.replace(`/setup/${user.role}`);
+        } else if (user.profileStatus === 'pending_approval') {
+          router.replace('/pending-approval');
+        } else {
+          router.replace(`/${user.role}`);
+        }
+      };
+
       if (!user.isEmailVerified) {
-        verifyEmailBackend().then(() => {
-          router.replace(`/${user.role}`);
-        }).catch(() => {
-          router.replace(`/${user.role}`);
-        });
+        verifyEmailBackend().then(continueFlow).catch(continueFlow);
       } else {
-        router.replace(`/${user.role}`);
+        continueFlow();
       }
     }
   }, [firebaseUser, user, loading, router, verifyEmailBackend]);
@@ -74,17 +82,20 @@ export default function VerifyEmailPage() {
     setMessage({ text: '', type: '' });
     try {
       await reloadFirebaseUser();
-      // After reload, the useEffect will trigger the redirect if verified
-      if (!firebaseUser.emailVerified) {
-        // We have to rely on the reloaded state, but state updates might be slightly delayed.
-        // If they click and it's still false, we show a message
-        setTimeout(() => {
-          setMessage({ text: 'Email not verified yet. Please check your inbox and click the link.', type: 'error' });
-          setChecking(false);
-        }, 1000);
+      
+      // Force refresh the Firebase token so the backend receives the new email_verified claim
+      if (firebaseUser) {
+        await firebaseUser.getIdToken(true);
       }
+      
+      // Use the backend API to verify the email and sync the DB
+      await verifyEmailBackend();
+      
+      // If successful, the useEffect above will redirect automatically
+      // since user.isEmailVerified and firebaseUser.emailVerified will both be true
     } catch (err: any) {
-      setMessage({ text: 'Failed to verify status.', type: 'error' });
+      // Backend returns 400 if Firebase token still says unverified
+      setMessage({ text: 'Email not verified yet. Please check your inbox and click the link.', type: 'error' });
       setChecking(false);
     }
   };

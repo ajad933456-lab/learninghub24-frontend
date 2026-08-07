@@ -4,9 +4,10 @@ export const dynamic = 'force-dynamic';
 
 
 import { useEffect, useState } from 'react';
-import { IconLoader2 } from '@tabler/icons-react';
+import { IconLoader2, IconEye } from '@tabler/icons-react';
 import { adminApi } from '@/lib/api';
 import type { Payment, User, Plan } from '@/lib/types';
+import { PaymentDetailsModal } from '@/components/ui/payment-details-modal';
 
 const statusColor: Record<string, string> = {
   paid: 'border-green-200 bg-green-100 text-green-700',
@@ -18,6 +19,7 @@ const statusColor: Record<string, string> = {
 export default function AdminPaymentsPage() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
 
   useEffect(() => {
     adminApi.payments().then((res) => {
@@ -49,6 +51,7 @@ export default function AdminPaymentsPage() {
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Credits</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Status</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Date</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border bg-card">
@@ -75,6 +78,15 @@ export default function AdminPaymentsPage() {
                           ? new Date(p.paidAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                           : new Date(p.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          onClick={() => setSelectedPayment(p)}
+                          className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                          title="View Details"
+                        >
+                          <IconEye size={18} />
+                        </button>
+                      </td>
                     </tr>
                   );
                 })
@@ -83,6 +95,12 @@ export default function AdminPaymentsPage() {
           </table>
         </div>
       )}
+
+      <PaymentDetailsModal
+        payment={selectedPayment}
+        open={!!selectedPayment}
+        onOpenChange={(open) => !open && setSelectedPayment(null)}
+      />
     </div>
   );
 }

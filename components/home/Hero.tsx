@@ -1,4 +1,5 @@
 import { IconArrowRight, IconBook, IconShieldCheck, IconStarFilled, IconUser } from "@tabler/icons-react";
+import Link from "next/link";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 
@@ -6,10 +7,10 @@ const stats = [
     { icon: <IconUser size={28} />, value: "50K+", label: "Happy Students" },
     { icon: <IconStarFilled size={28} className="text-yellow-400" />, value: "4.8", label: "Average Rating" },
     { icon: <IconBook size={28} />, value: "100+", label: "Courses" },
-    { icon: <IconShieldCheck size={28} />, value: "100%", label: "Trusted Platform" },
+    { icon: <IconShieldCheck size={28} />, value: "100%", label: "Trusted" },
 ];
 
-export default function Hero() {
+export default function trusHero() {
     return (
         <>
             <section className="relative overflow-visible bg-white">
@@ -39,20 +40,24 @@ export default function Hero() {
                         </p>
 
                         <div className="flex flex-wrap gap-3">
-                            <Button
-                                size="lg"
-                                className="bg-primary text-white hover:bg-primary/90 rounded-full gap-2 px-7 font-semibold"
-                            >
-                                Start Learning Now
-                                <IconArrowRight size={18} />
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="lg"
-                                className="rounded-full px-7 border-2 border-primary text-primary hover:bg-primary/5 font-semibold"
-                            >
-                                Explore Courses
-                            </Button>
+                            <Link href="/register">
+                                <Button
+                                    size="lg"
+                                    className="bg-primary text-white hover:bg-primary/90 rounded-full gap-2 px-7 font-semibold"
+                                >
+                                    Start Learning Now
+                                    <IconArrowRight size={18} />
+                                </Button>
+                            </Link>
+                            <Link href="/courses" passHref>
+                                <Button
+                                    variant="outline"
+                                    size="lg"
+                                    className="rounded-full px-7 border-2 border-primary text-primary hover:bg-primary/5 font-semibold"
+                                >
+                                    Explore Courses
+                                </Button>
+                            </Link>
                         </div>
                     </div>
 

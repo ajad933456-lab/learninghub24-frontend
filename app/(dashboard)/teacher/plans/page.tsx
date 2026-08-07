@@ -4,7 +4,6 @@ export const dynamic = 'force-dynamic';
 
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import { IconCoin, IconLoader2, IconCheck } from '@tabler/icons-react';
 import { PlanCard } from '@/components/ui/plan-card';
@@ -12,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import { planApi, paymentApi, teacherApi } from '@/lib/api';
 import type { Plan } from '@/lib/types';
+import { useAuth } from '@/contexts/AuthContext';
 
 declare global {
   interface Window {
@@ -20,6 +20,7 @@ declare global {
 }
 
 export default function TeacherPlansPage() {
+  const { user } = useAuth();
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loading, setLoading] = useState(true);
   const [buying, setBuying] = useState<string | null>(null);
@@ -31,9 +32,6 @@ export default function TeacherPlansPage() {
 
   // Custom Payment State
   const [customAmount, setCustomAmount] = useState('');
-  const [customEmail, setCustomEmail] = useState('');
-  const [customPhone, setCustomPhone] = useState('');
-  const [customName, setCustomName] = useState('');
   const [customBuying, setCustomBuying] = useState(false);
 
   useEffect(() => {
@@ -117,10 +115,10 @@ export default function TeacherPlansPage() {
 
       const res = await paymentApi.createOrder({
         paymentType: 'custom',
-        customAmount: amount,
-        email: customEmail,
-        number: customPhone,
-        fullName: customName
+        customAmount: Number(amount),
+        email: user?.email || '',
+        number: user?.phone || '',
+        fullName: user?.fullName || '',
       });
 
       const { order, payment } = res.data as {
@@ -149,18 +147,15 @@ export default function TeacherPlansPage() {
             setSuccessPlan(null);
             setSuccessCustom(true);
             setCustomAmount('');
-            setCustomEmail('');
-            setCustomPhone('');
-            setCustomName('');
             setShowCustomModal(false);
           } catch {
             setError('Payment verification failed. Please contact support.');
           }
         },
         prefill: {
-          name: customName,
-          email: customEmail,
-          contact: customPhone,
+          name: user?.fullName || '',
+          email: user?.email || '',
+          contact: user?.phone || '',
         },
         method: {
           upi: true,
@@ -272,67 +267,20 @@ export default function TeacherPlansPage() {
                 </DialogHeader>
 
                 <form onSubmit={handleCustomPayment} className="space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2">
-                      <label htmlFor="customAmount" className="text-sm font-medium text-foreground">
-                        Amount (₹)
-                      </label>
-                      <input
-                        id="customAmount"
-                        type="number"
-                        required
-                        min="1"
-                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="e.g. 500"
-                        value={customAmount}
-                        onChange={(e) => setCustomAmount(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="customName" className="text-sm font-medium text-foreground">
-                        Full Name
-                      </label>
-                      <input
-                        id="customName"
-                        type="text"
-                        required
-                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="Your Name"
-                        value={customName}
-                        onChange={(e) => setCustomName(e.target.value)}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2">
-                      <label htmlFor="customEmail" className="text-sm font-medium text-foreground">
-                        Email Address
-                      </label>
-                      <input
-                        id="customEmail"
-                        type="email"
-                        required
-                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="you@example.com"
-                        value={customEmail}
-                        onChange={(e) => setCustomEmail(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="customPhone" className="text-sm font-medium text-foreground">
-                        Phone Number
-                      </label>
-                      <input
-                        id="customPhone"
-                        type="tel"
-                        required
-                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="10-digit number"
-                        value={customPhone}
-                        onChange={(e) => setCustomPhone(e.target.value)}
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <label htmlFor="customAmount" className="text-sm font-medium text-foreground">
+                      Amount (₹)
+                    </label>
+                    <input
+                      id="customAmount"
+                      type="number"
+                      required
+                      min="1"
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      placeholder="e.g. 500"
+                      value={customAmount}
+                      onChange={(e) => setCustomAmount(e.target.value)}
+                    />
                   </div>
 
                   <Button

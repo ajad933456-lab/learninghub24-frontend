@@ -1,79 +1,99 @@
-import { IconBook, IconSearch, IconUserCheck } from "@tabler/icons-react";
-import React from "react";
+import { IconBook, IconSearch, IconUserCheck, IconArrowRight } from "@tabler/icons-react";
 
 const steps = [
     {
-        num: "1",
-        icon: <IconSearch size={28} />,
+        num: "01",
+        icon: IconSearch,
         title: "Search Course",
-        desc: "Explore from 100+ courses",
+        desc: "Explore from over 100+ expert-led courses tailored to your goals.",
+        badgeColor: "text-emerald-600 bg-emerald-50 border-emerald-200",
     },
     {
-        num: "2",
-        icon: <IconUserCheck size={28} />,
+        num: "02",
+        icon: IconUserCheck,
         title: "Connect with Tutor",
-        desc: "Choose the best tutor for you",
+        desc: "Match with certified tutors who fit your learning pace and schedule.",
+        badgeColor: "text-blue-600 bg-blue-50 border-blue-200",
     },
     {
-        num: "3",
-        icon: <IconBook size={28} />,
+        num: "03",
+        icon: IconBook,
         title: "Start Learning",
-        desc: "Learn anytime, anywhere",
+        desc: "Gain access to interactive lessons anytime, anywhere at your own speed.",
+        badgeColor: "text-purple-600 bg-purple-50 border-purple-200",
     },
 ];
 
 export default function HowItWorks() {
-
     return (
-        <>
+        <section className="py-16 md:py-24 bg-slate-50/50">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-            <section className="py-14 bg-white">
-                <div className="mx-auto max-w-4xl px-4 sm:px-6">
-                    {/* Decorated heading */}
-                    <div className="mb-12 flex items-center justify-center gap-4">
-                        <div className="h-px flex-1 bg-primary/30" />
-                        <h2 className="text-2xl font-black text-foreground whitespace-nowrap">
-                            How It Works
-                        </h2>
-                        <div className="h-px flex-1 bg-primary/30" />
-                    </div>
+                {/* Header Section */}
+                <div className="mx-auto max-w-2xl text-center mb-12 md:mb-16">
+                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-600/20 mb-3">
+                        Simple 3-Step Process
+                    </span>
+                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                        How It Works
+                    </h2>
+                    <p className="mt-3 text-base text-slate-600">
+                        Start your personalized learning journey in just a few minutes.
+                    </p>
+                </div>
 
-                    {/* Steps row */}
-                    <div className="flex flex-col items-start gap-10 sm:flex-row sm:items-start sm:gap-0">
-                        {steps.map((step, i) => (
-                            <React.Fragment key={step.title}>
-                                {/* Step */}
-                                <div className="flex flex-1 flex-col items-start gap-2 sm:items-start">
-                                    <div className="flex items-center gap-3">
-                                        {/* Number badge */}
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white text-xs font-black">
-                                            {step.num}
-                                        </span>
-                                        {/* Icon circle */}
-                                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                            {step.icon}
-                                        </div>
+                {/* Steps Container */}
+                <div className="relative grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
+
+                    {/* Desktop Connecting Line */}
+                    <div
+                        className="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-dashed border-t-2 border-dashed border-slate-200 -z-0"
+                        aria-hidden="true"
+                    />
+
+                    {steps.map((step, index) => {
+                        const Icon = step.icon;
+                        return (
+                            <div
+                                key={step.title}
+                                className="relative flex flex-col items-center text-center group"
+                            >
+                                {/* Mobile Vertical Connector Line */}
+                                {index < steps.length - 1 && (
+                                    <div
+                                        className="md:hidden absolute top-20 bottom-0 left-1/2 -ml-px w-0.5 border-l-2 border-dashed border-slate-200 -z-0"
+                                        aria-hidden="true"
+                                    />
+                                )}
+
+                                {/* Step Icon Badge */}
+                                <div className="relative z-10 flex items-center justify-center mb-6">
+                                    <div className={`flex h-20 w-20 items-center justify-center rounded-2xl border ${step.badgeColor} shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:shadow-md`}>
+                                        <Icon size={32} />
                                     </div>
-                                    <div className="mt-1">
-                                        <h3 className="font-bold text-foreground text-sm">{step.title}</h3>
-                                        <p className="mt-0.5 text-xs text-muted-foreground max-w-[140px] leading-relaxed">{step.desc}</p>
-                                    </div>
+
+                                    {/* Floating Step Number Pill */}
+                                    <span className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white shadow-md">
+                                        {step.num}
+                                    </span>
                                 </div>
 
-                                {/* Dashed arrow connector */}
-                                {i < steps.length - 1 && (
-                                    <div className="hidden sm:flex items-center self-center mb-8 px-2 shrink-0">
-                                        <svg width="80" height="20" viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <line x1="0" y1="10" x2="64" y2="10" stroke="#86efac" strokeWidth="2" strokeDasharray="5 4" />
-                                            <polyline points="60,4 72,10 60,16" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinejoin="round" />
-                                        </svg>
-                                    </div>
-                                )}
-                            </React.Fragment>
-                        ))}
-                    </div>
+                                {/* Content Card */}
+                                <div className="z-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5 transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-1 w-full max-w-sm">
+                                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                                        {step.title}
+                                    </h3>
+                                    <p className="text-sm text-slate-600 leading-relaxed">
+                                        {step.desc}
+                                    </p>
+                                </div>
+
+                            </div>
+                        );
+                    })}
                 </div>
-            </section>
-        </>
-    )
+
+            </div>
+        </section>
+    );
 }

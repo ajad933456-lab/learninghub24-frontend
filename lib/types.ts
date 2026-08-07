@@ -137,7 +137,13 @@ export type PaymentStatus = 'created' | 'paid' | 'failed' | 'refunded';
 export interface Payment {
   _id: string;
   teacher: string | User;
-  plan: string | Plan;
+  plan?: string | Plan;
+  paymentType?: 'plan' | 'custom';
+  customDetails?: {
+    email?: string;
+    number?: string;
+    fullName?: string;
+  };
   razorpayOrderId: string;
   razorpayPaymentId?: string;
   razorpaySignature?: string;
