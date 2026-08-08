@@ -8,7 +8,6 @@ import {
 } from "@tabler/icons-react";
 import { Card, CardContent, CardFooter } from "../ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import {
     Carousel,
@@ -19,73 +18,7 @@ import {
 } from "../ui/carousel";
 import Link from "next/link";
 import Autoplay from "embla-carousel-autoplay";
-
-const tutors = [
-    {
-        name: "Aman Sharma",
-        subject: "Physics Expert",
-        rating: "4.9",
-        students: "12K+",
-        initials: "AS",
-        img: "/teachers/teacher1.png"
-    },
-    {
-        name: "Neha Agarwal",
-        subject: "Maths Expert",
-        rating: "4.8",
-        students: "900+",
-        initials: "NA",
-        img: "/teachers/teacher2.png"
-    },
-    {
-        name: "Rohit Verma",
-        subject: "Chemistry Expert",
-        rating: "4.9",
-        students: "11K+",
-        initials: "RV",
-        img: "/teachers/teacher3.png"
-    },
-    {
-        name: "Priya Singh",
-        subject: "English Expert",
-        rating: "4.8",
-        students: "820+",
-        initials: "PS",
-        img: "/teachers/teacher4.png"
-    },
-    {
-        name: "Ritu Garg",
-        subject: "Accountancy Expert",
-        rating: "4.8",
-        students: "820+",
-        initials: "RG",
-        img: "/teachers/teacher5.png"
-    },
-    {
-        name: "Ashutosh",
-        subject: "Hindi",
-        rating: "4.8",
-        students: "820+",
-        initials: "A",
-        img: "/teachers/teacher6.png"
-    },
-    {
-        name: "Poornima Mittal",
-        subject: "Biology Expert",
-        rating: "4.8",
-        students: "820+",
-        initials: "PM",
-        img: "/teachers/teacher7.png"
-    },
-    {
-        name: "Anub Kasana",
-        subject: "Spoken English",
-        rating: "4.8",
-        students: "820+",
-        initials: "AK",
-        img: "/teachers/teacher8.png"
-    }
-];
+import { tutors } from "@/lib/tutors";
 
 export default function TopTutors() {
     return (
@@ -141,7 +74,7 @@ export default function TopTutors() {
                                 key={tutor.name}
                                 className="pl-3 sm:pl-6 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 overflow-visible"
                             >
-                                <Card className="group relative flex flex-col justify-between w-full aspect-[3/4] overflow-hidden rounded-[2rem] border border-border/60 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl">
+                                <Card className="group relative flex flex-col justify-between w-full h-full overflow-hidden rounded-[2rem] border border-border/60 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl">
                                     {/* Ambient background glow */}
                                     <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-primary/10 transition-all duration-500 group-hover:scale-125 pointer-events-none" />
 
@@ -191,7 +124,7 @@ export default function TopTutors() {
                                     {/* Bold Button */}
                                     <CardFooter className="p-6 pt-0">
                                         <Link
-                                            href="/register"
+                                            href={`/teacher/${tutor.slug}`}
                                             className="inline-flex items-center justify-center w-full h-12 sm:h-13 px-6 rounded-full border border-border bg-background hover:border-primary/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-semibold text-sm sm:text-base gap-2 group/btn shadow-sm"
                                         >
                                             <span>View Profile</span>

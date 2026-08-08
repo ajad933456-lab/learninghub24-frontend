@@ -7,19 +7,22 @@ import HowItWorks from "@/components/home/HowItWorks";
 import Testimonials from "@/components/home/Testimonials";
 import CtaBanner from "@/components/home/CtaBanner";
 import TopLocations from "@/components/home/TopLocations";
+import TuitionOverviewSection from "@/components/home/TuitionOverview";
+import TopSubjects from "@/components/home/TopSubjects";
+import VideoSpotlight from "@/components/home/VideoSpotlite";
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      {/* ── HERO ───────────────────────────────-──────────────────────────── */}
       <Hero />
 
       {/* Spacer to compensate for the overlapping stats card */}
       <div className="h-14 bg-white" />
 
-      {/* ── FEATURES BAR ─────────────────────────────────────────────────── */}
+      {/* ── FEATURES BAR ─────────────────────────-────────────────────────── */}
       <Features />
 
       {/* ── EXPLORE TOP COURSES ───────────────────────────────────────────── */}
@@ -32,14 +35,23 @@ export default function Home() {
         <TopTutors />
       </div>
 
-      {/* ── TOP LOCATIONS ───────────────────────────────────────────────── */}
+      {/* ── TOP LOCATIONS ────────────────────────────────--───────────────── */}
       <TopLocations />
+
+      {/* ── Tuition Overview Section ──────────────────────────────────────── */}
+      <TuitionOverviewSection />
+
+      {/* ── Top Subjects ──────────────────────────────────────────────────── */}
+      <TopSubjects />
 
       {/* ── STATS BANNER ──────────────────────────────────────────────────── */}
       <StatsBanner />
 
       {/* ── HOW IT WORKS ──────────────────────────────────────────────────── */}
       <HowItWorks />
+
+      {/* ── Video Spotlight ───────────────────────────────────────────────── */}
+      <VideoSpotlight />
 
       {/* ── TESTIMONIALS ──────────────────────────────────────────────────── */}
       <Testimonials />

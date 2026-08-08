@@ -3,9 +3,9 @@ import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import StickyWhatsapp from "@/components/StickyWhatsapp";
 import { AuthProvider } from "@/contexts/AuthContext";
+import Footer2 from "@/components/home/Footer2";
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -40,7 +40,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <StickyWhatsapp />
-          <Footer />
+          <Footer2 />
         </AuthProvider>
       </body>
     </html>

@@ -13,21 +13,30 @@ const stats = [
 export default function trusHero() {
     return (
         <>
-            <section className="relative overflow-visible bg-white">
-                {/* Large Background Floating Shapes */}
-                <div className="absolute top-[-10%] left-[-5%] w-96 h-96 bg-primary/20 rounded-full blur-[100px] z-0 animate-pulse" style={{ animationDuration: '3s' }}></div>
-                <div className="absolute bottom-[-10%] right-[-5%] w-[30rem] h-[30rem] bg-blue-400/20 rounded-full blur-[120px] z-0 animate-pulse" style={{ animationDelay: '0.5s', animationDuration: '2.5s' }}></div>
-                <div className="absolute top-[20%] left-[40%] w-72 h-72 bg-yellow-400/20 rounded-full blur-[90px] z-0 animate-pulse" style={{ animationDelay: '1s', animationDuration: '3s' }}></div>
-                <div className="absolute top-[40%] right-[10%] w-80 h-80 bg-purple-400/15 rounded-full blur-[100px] z-0 animate-pulse" style={{ animationDelay: '1.5s', animationDuration: '3.5s' }}></div>
-                <div className="absolute bottom-[10%] left-[20%] w-64 h-64 bg-orange-400/15 rounded-full blur-[80px] z-0 animate-pulse" style={{ animationDelay: '0.2s', animationDuration: '2.8s' }}></div>
-                
-                {/* Small Decorative Elements */}
-                <div className="absolute top-1/4 left-1/4 w-4 h-4 bg-primary/40 rounded-full z-0 animate-bounce" style={{ animationDuration: '2s' }}></div>
-                <div className="absolute bottom-1/3 left-6 lg:left-12 w-6 h-6 bg-yellow-400/50 rounded-full z-0 animate-pulse" style={{ animationDuration: '1.5s' }}></div>
-                <div className="absolute top-1/3 right-[55%] w-3 h-3 bg-blue-500/50 rounded-full z-0 animate-ping" style={{ animationDuration: '1.5s' }}></div>
-                <div className="absolute top-[10%] right-[20%] lg:right-[60%] w-8 h-8 border-4 border-primary/20 rounded-full z-0 animate-pulse" style={{ animationDuration: '2s' }}></div>
-                <div className="absolute bottom-1/4 right-[25%] w-5 h-5 bg-purple-500/40 rounded-full z-0 animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '2.5s' }}></div>
-                <div className="absolute top-[60%] left-[10%] w-2 h-2 bg-orange-500/60 rounded-full z-0 animate-ping" style={{ animationDuration: '2s' }}></div>
+            <section className="relative overflow-hidden overflow-x-clip bg-white pt-4">
+                <style>{`
+                    @keyframes float {
+                        0%, 100% { transform: translateY(0px) rotate(12deg); }
+                        50% { transform: translateY(-15px) rotate(16deg); }
+                    }
+                    @keyframes float-delay {
+                        0%, 100% { transform: translateY(0px) rotate(-12deg); }
+                        50% { transform: translateY(-15px) rotate(-8deg); }
+                    }
+                    @keyframes float-circle {
+                        0%, 100% { transform: translateY(0px); }
+                        50% { transform: translateY(-20px); }
+                    }
+                    .animate-float { animation: float 6s ease-in-out infinite; }
+                    .animate-float-delay { animation: float-delay 7s ease-in-out 3.5s infinite; }
+                    .animate-float-circle { animation: float-circle 8s ease-in-out infinite; }
+                `}</style>
+
+                {/* Floating decorative elements */}
+                <div className="pointer-events-none absolute top-4 left-[5%] w-[3rem] h-[3rem] lg:top-16 lg:left-[10%] lg:w-[6rem] lg:h-[6rem] bg-[#e6ffcc] rounded-xl lg:rounded-[1.5rem] animate-float opacity-80 z-0"></div>
+                <div className="pointer-events-none absolute top-12 left-[75%] w-[2.5rem] h-[2.5rem] lg:top-10 lg:left-[26%] lg:w-[4.5rem] lg:h-[4.5rem] bg-[#f8b47f] rounded-lg lg:rounded-[1.2rem] animate-float-delay opacity-90 z-0"></div>
+                <div className="pointer-events-none absolute top-32 right-[5%] lg:right-auto w-[2.5rem] h-[2.5rem] lg:top-2 lg:left-[44%] lg:w-[6.5rem] lg:h-[6.5rem] bg-[#f4cbe0] rounded-full animate-float-circle opacity-90 z-0"></div>
+                <div className="pointer-events-none absolute top-[15%] right-[-50%] w-[300px] h-[300px] lg:top-[2%] lg:right-[-10%] lg:w-[800px] lg:h-[800px] bg-[#e1f5d6] rounded-full z-0"></div>
 
                 <div className="flex min-h-[480px] flex-col lg:flex-row z-10 relative">
                     {/* Left text column */}
