@@ -1,93 +1,74 @@
-import { IconBook, IconSearch, IconUserCheck, IconArrowRight } from "@tabler/icons-react";
+import { IconBook, IconSearch, IconUserCheck, IconArrowRight, IconUsers } from "@tabler/icons-react";
 
 const steps = [
     {
-        num: "01",
+        num: "1",
         icon: IconSearch,
         title: "Search Course",
-        desc: "Explore from over 100+ expert-led courses tailored to your goals.",
-        badgeColor: "text-emerald-600 bg-emerald-50 border-emerald-200",
+        desc: "Explore from 100+ courses",
     },
     {
-        num: "02",
-        icon: IconUserCheck,
+        num: "2",
+        icon: IconUsers,
         title: "Connect with Tutor",
-        desc: "Match with certified tutors who fit your learning pace and schedule.",
-        badgeColor: "text-blue-600 bg-blue-50 border-blue-200",
+        desc: "Choose the best tutor for you",
     },
     {
-        num: "03",
+        num: "3",
         icon: IconBook,
         title: "Start Learning",
-        desc: "Gain access to interactive lessons anytime, anywhere at your own speed.",
-        badgeColor: "text-purple-600 bg-purple-50 border-purple-200",
+        desc: "Learn anytime, anywhere",
     },
 ];
 
 export default function HowItWorks() {
     return (
-        <section className="py-16 md:py-24 bg-slate-50/50">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="py-16 md:py-20 bg-white">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-                {/* Header Section */}
-                <div className="mx-auto max-w-2xl text-center mb-12 md:mb-16">
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-600/20 mb-3">
-                        Simple 3-Step Process
-                    </span>
-                    <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                {/* Header */}
+                <div className="flex items-center justify-center gap-4 mb-12 md:mb-16">
+                    <span className="h-px w-10 bg-slate-300" aria-hidden="true" />
+                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
                         How It Works
                     </h2>
-                    <p className="mt-3 text-base text-slate-600">
-                        Start your personalized learning journey in just a few minutes.
-                    </p>
+                    <span className="h-px w-10 bg-slate-300" aria-hidden="true" />
                 </div>
 
-                {/* Steps Container */}
-                <div className="relative grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
-
-                    {/* Desktop Connecting Line */}
-                    <div
-                        className="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-dashed border-t-2 border-dashed border-slate-200 -z-0"
-                        aria-hidden="true"
-                    />
-
+                {/* Steps */}
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-4">
                     {steps.map((step, index) => {
                         const Icon = step.icon;
                         return (
-                            <div
-                                key={step.title}
-                                className="relative flex flex-col items-center text-center group"
-                            >
-                                {/* Mobile Vertical Connector Line */}
-                                {index < steps.length - 1 && (
-                                    <div
-                                        className="md:hidden absolute top-20 bottom-0 left-1/2 -ml-px w-0.5 border-l-2 border-dashed border-slate-200 -z-0"
-                                        aria-hidden="true"
-                                    />
-                                )}
+                            <div key={step.title} className="flex md:flex-1 items-center md:items-start gap-x-4">
 
-                                {/* Step Icon Badge */}
-                                <div className="relative z-10 flex items-center justify-center mb-6">
-                                    <div className={`flex h-20 w-20 items-center justify-center rounded-2xl border ${step.badgeColor} shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:shadow-md`}>
-                                        <Icon size={32} />
+                                {/* Icon + number badge */}
+                                <div className="relative shrink-0">
+                                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
+                                        <Icon size={26} className="text-emerald-700" stroke={2.4} />
                                     </div>
-
-                                    {/* Floating Step Number Pill */}
-                                    <span className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white shadow-md">
+                                    <span className="absolute -top-1 -left-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white ring-2 ring-white">
                                         {step.num}
                                     </span>
                                 </div>
 
-                                {/* Content Card */}
-                                <div className="z-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5 transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-1 w-full max-w-sm">
-                                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                                {/* Text */}
+                                <div className="text-left">
+                                    <h3 className="text-base font-bold text-slate-900">
                                         {step.title}
                                     </h3>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
+                                    <p className="mt-0.5 text-sm text-slate-500 leading-snug">
                                         {step.desc}
                                     </p>
                                 </div>
 
+                                {/* Connector — desktop only, skip after last item */}
+                                {index < steps.length - 1 && (
+                                    <div className="hidden md:flex flex-1 items-center justify-center px-2 self-center mt-0 -translate-y-2">
+                                        <span className="h-0 w-full border-t-2 border-dashed border-emerald-300" aria-hidden="true" />
+                                        <IconArrowRight size={16} className="text-emerald-400 -ml-1 shrink-0" stroke={2} />
+                                    </div>
+                                )}
                             </div>
                         );
                     })}

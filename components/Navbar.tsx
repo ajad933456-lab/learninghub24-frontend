@@ -24,8 +24,8 @@ export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Courses', href: '/courses' },
   { label: 'Find Tutors', href: '/#tutors' },
-  { label: 'About Us', href: '/#about' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export default function Navbar() {
@@ -67,20 +67,20 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur-sm shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2" id="nav-logo">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white overflow-hidden">
-            <Image src="/logo.jpeg" height={36} width={36} alt="Logo" />
+          <div className="flex h-14 w-14 items-center justify-center text-white overflow-hidden rounded-full">
+            <Image src="/logo.jpeg" height={50} width={50} alt="Logo" />
           </div>
-          <div className="leading-tight">
+          {/* <div className="leading-tight">
             <p className="text-sm font-black tracking-tight text-foreground">
               LEARNING<span className="text-primary">HUB</span>24
             </p>
             <p className="text-[9px] font-medium tracking-widest text-muted-foreground">
               — BRIGHT FUTURE —
             </p>
-          </div>
+          </div> */}
         </Link>
 
         {/* Desktop nav links */}

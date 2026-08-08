@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function CopyrightPolicy() {
     return (
         <div className="max-w-5xl mx-auto px-6 py-12">
@@ -161,7 +163,7 @@ export default function CopyrightPolicy() {
 
             <section>
                 <h2 className="text-2xl font-semibold mb-4">
-                    Contact Us
+                    <Link href="/contact"> Contact Us </Link>
                 </h2>
 
                 <p className="leading-8 mb-6">

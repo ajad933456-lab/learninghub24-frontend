@@ -1,85 +1,125 @@
-import { IconArrowRight, IconBrandWhatsapp, IconCheck, IconSparkles } from "@tabler/icons-react";
+import {
+    IconArrowRight,
+    IconBrandFacebook,
+    IconBrandInstagram,
+    IconBrandLinkedin,
+    IconBrandWhatsapp,
+    IconBrandYoutube,
+    IconCheck,
+    IconProgressCheck,
+    IconSchool,
+} from "@tabler/icons-react";
 import { buttonVariants } from "../ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
+
 const highlights = [
-    "Learn from industry experts",
-    "Achieve top academic grades",
-    "1-on-1 personalized guidance",
+    "Learn from the best",
+    "Achieve your dreams",
+    "Build a brighter future",
+];
+
+const socials = [
+    { icon: IconBrandYoutube, href: "#", label: "YouTube" },
+    { icon: IconBrandInstagram, href: "#", label: "Instagram" },
+    { icon: IconBrandFacebook, href: "#", label: "Facebook" },
+    { icon: IconBrandLinkedin, href: "#", label: "LinkedIn" },
 ];
 
 export default function CtaBanner() {
     return (
-        <section className="bg-slate-50 py-12 dark:bg-slate-950">
+        <section className="bg-white py-8 dark:bg-slate-950">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-                {/* Main Glassmorphic Container */}
-                <div className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 sm:px-12 lg:px-16 lg:py-16 shadow-2xl shadow-slate-950/20">
+                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-green-950 to-green-900 px-6 sm:px-10 lg:px-12 shadow-xl shadow-emerald-950/20">
 
-                    {/* Ambient Lighting Accents */}
-                    <div className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
-                    <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+                    {/* Ambient accent */}
+                    <div className="pointer-events-none absolute -top-16 right-1/3 h-56 w-56 rounded-full bg-emerald-500/10 blur-3xl" />
 
-                    {/* Grid Layout */}
-                    <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                    <div className="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-6 lg:divide-x lg:divide-white/10">
 
-                        {/* Left Content (8 cols) */}
-                        <div className="space-y-6 lg:col-span-7 xl:col-span-8 text-center sm:text-left">
+                        {/* Illustration */}
+                        <div className="shrink-0 lg:pr-6">
+                            <div className="flex items-center justify-center rounded-2xl">
+                                {/* <IconSchool size={44} className="text-emerald-300" stroke={1.5} /> */}
+                                <Image height={200} width={200} src="/book.png" alt="Learning Hub" />
+                            </div>
+                        </div>
 
-                            {/* Pill Tag */}
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 border border-emerald-500/20 px-3.5 py-1 text-xs font-semibold text-emerald-400 backdrop-blur-md">
-                                <IconSparkles size={14} /> Start Your Transformation
-                            </span>
-
-                            {/* Main Headline */}
-                            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight">
-                                Ready to Boost Your <br className="hidden sm:inline" />
-                                <span className="bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">
-                                    Learning Journey?
-                                </span>
+                        {/* Headline + checklist */}
+                        <div className="flex-1 text-center lg:text-left lg:px-6">
+                            <h2 className="text-xl sm:text-2xl font-extrabold leading-snug text-white">
+                                Start Your{" "}
+                                <span className="text-amber-400">Learning</span>
+                                <br className="hidden sm:inline" /> Journey Today!
                             </h2>
-
-                            {/* Feature Checklist */}
-                            <ul className="flex flex-wrap justify-center sm:justify-start gap-y-2.5 gap-x-6 text-sm font-medium text-slate-300">
+                            <ul className="mt-3 flex flex-col items-center lg:items-start gap-1.5 text-sm text-slate-300">
                                 {highlights.map((item) => (
                                     <li key={item} className="flex items-center gap-2">
-                                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400">
-                                            <IconCheck size={12} strokeWidth={3} />
-                                        </div>
+                                        <IconProgressCheck size={16} strokeWidth={3} className="text-yellow-400 shrink-0" />
                                         <span>{item}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
 
-                        {/* Right Action Area (4-5 cols) */}
-                        <div className="flex flex-col items-center sm:items-stretch lg:items-end justify-center gap-3.5 lg:col-span-5 xl:col-span-4">
-
-                            {/* Primary Action Button */}
+                        {/* Actions */}
+                        <div className="flex flex-col items-start gap-3 shrink-0 lg:px-6">
                             <Link
                                 href="/register"
                                 className={cn(
                                     buttonVariants({ size: "lg" }),
-                                    "group w-full sm:w-auto lg:w-full h-12 gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-lg shadow-emerald-500/20 transition-all active:scale-[0.98]"
+                                    "group gap-1.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-2xl shadow-lg shadow-amber-500/20 transition-all active:scale-[0.98] p-8"
                                 )}
                             >
-                                Get Started Now
-                                <IconArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                                Join Now
+                                <IconArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                             </Link>
-
-                            {/* Secondary Action: WhatsApp */}
                             <a
                                 href="https://api.whatsapp.com/send/?phone=918178312085&text&type=phone_number&app_absent=0"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={cn(
-                                    buttonVariants({ variant: "outline", size: "lg" }),
-                                    "w-full sm:w-auto lg:w-full h-12 gap-2.5 rounded-xl border-slate-700 bg-slate-800/60 text-slate-200 hover:bg-slate-800 hover:text-white hover:border-slate-600 backdrop-blur-sm transition-all active:scale-[0.98]"
-                                )}
+                                className="flex items-start gap-2 text-sm text-slate-300 hover:text-white transition-colors"
                             >
-                                <IconBrandWhatsapp size={20} className="text-emerald-400 shrink-0" />
-                                <span>Chat on WhatsApp</span>
+                                <span className="flex items-start justify-center rounded-full bg-white/10">
+                                    <IconBrandWhatsapp size={50} className="text-emerald-400" />
+                                </span>
+                                <span className="text-left leading-tight">
+                                    Chat with us<br />on WhatsApp
+                                </span>
                             </a>
+                        </div>
+
+                        {/* Brand block */}
+                        <div className="flex flex-col items-center lg:items-start gap-2 shrink-0 lg:pl-6">
+                            <div className="flex items-center gap-2">
+                                {/* <IconSchool size={22} className="text-amber-400" stroke={1.75} /> */}
+                                <Image height={44} width={44} src="/logo.jpeg" alt="Learning Hub" className="rounded-full" />
+                                <div>
+                                    {/* <span className="text-base font-extrabold text-white leading-none">
+                                        LEARNING<span className="text-emerald-400">HUB24</span>
+                                    </span>
+                                    <span className="text-[10px] font-semibold tracking-widest text-white">
+                                        — BRIGHT FUTURE —
+                                    </span> */}
+                                    <p className="text-xs text-white text-center lg:text-left leading-relaxed lg:max-w-[200px]">
+                                        Empowering students with quality education and expert guidance.
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-2 mt-1">
+                                {socials.map(({ icon: Icon, href, label }) => (
+                                    <a
+                                        key={label}
+                                        href={href}
+                                        aria-label={label}
+                                        className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+                                    >
+                                        <Icon size={14} />
+                                    </a>
+                                ))}
+                            </div>
                         </div>
 
                     </div>

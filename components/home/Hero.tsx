@@ -14,7 +14,22 @@ export default function trusHero() {
     return (
         <>
             <section className="relative overflow-visible bg-white">
-                <div className="flex min-h-[480px] flex-col lg:flex-row">
+                {/* Large Background Floating Shapes */}
+                <div className="absolute top-[-10%] left-[-5%] w-96 h-96 bg-primary/20 rounded-full blur-[100px] z-0 animate-pulse" style={{ animationDuration: '3s' }}></div>
+                <div className="absolute bottom-[-10%] right-[-5%] w-[30rem] h-[30rem] bg-blue-400/20 rounded-full blur-[120px] z-0 animate-pulse" style={{ animationDelay: '0.5s', animationDuration: '2.5s' }}></div>
+                <div className="absolute top-[20%] left-[40%] w-72 h-72 bg-yellow-400/20 rounded-full blur-[90px] z-0 animate-pulse" style={{ animationDelay: '1s', animationDuration: '3s' }}></div>
+                <div className="absolute top-[40%] right-[10%] w-80 h-80 bg-purple-400/15 rounded-full blur-[100px] z-0 animate-pulse" style={{ animationDelay: '1.5s', animationDuration: '3.5s' }}></div>
+                <div className="absolute bottom-[10%] left-[20%] w-64 h-64 bg-orange-400/15 rounded-full blur-[80px] z-0 animate-pulse" style={{ animationDelay: '0.2s', animationDuration: '2.8s' }}></div>
+                
+                {/* Small Decorative Elements */}
+                <div className="absolute top-1/4 left-1/4 w-4 h-4 bg-primary/40 rounded-full z-0 animate-bounce" style={{ animationDuration: '2s' }}></div>
+                <div className="absolute bottom-1/3 left-6 lg:left-12 w-6 h-6 bg-yellow-400/50 rounded-full z-0 animate-pulse" style={{ animationDuration: '1.5s' }}></div>
+                <div className="absolute top-1/3 right-[55%] w-3 h-3 bg-blue-500/50 rounded-full z-0 animate-ping" style={{ animationDuration: '1.5s' }}></div>
+                <div className="absolute top-[10%] right-[20%] lg:right-[60%] w-8 h-8 border-4 border-primary/20 rounded-full z-0 animate-pulse" style={{ animationDuration: '2s' }}></div>
+                <div className="absolute bottom-1/4 right-[25%] w-5 h-5 bg-purple-500/40 rounded-full z-0 animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '2.5s' }}></div>
+                <div className="absolute top-[60%] left-[10%] w-2 h-2 bg-orange-500/60 rounded-full z-0 animate-ping" style={{ animationDuration: '2s' }}></div>
+
+                <div className="flex min-h-[480px] flex-col lg:flex-row z-10 relative">
                     {/* Left text column */}
                     <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-10 lg:max-w-[52%] lg:pl-[max(2rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-10">
                         <Badge className="mb-5 w-fit gap-1.5 bg-yellow-50 text-yellow-700 border-yellow-200 rounded-full px-3 py-1 text-xs font-semibold">

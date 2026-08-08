@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function RefundAndCancellationPage() {
     return (
         <div className="max-w-5xl mx-auto px-6 py-12">
@@ -147,7 +149,7 @@ export default function RefundAndCancellationPage() {
 
             <section>
                 <h2 className="text-2xl font-semibold mb-4">
-                    9. Contact Us
+                    <Link href="/contact"> 9. Contact Us </Link>
                 </h2>
 
                 <p className="leading-8 mb-6">

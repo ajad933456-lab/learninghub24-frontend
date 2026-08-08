@@ -6,6 +6,7 @@ import StatsBanner from "@/components/home/StatsBanner";
 import HowItWorks from "@/components/home/HowItWorks";
 import Testimonials from "@/components/home/Testimonials";
 import CtaBanner from "@/components/home/CtaBanner";
+import TopLocations from "@/components/home/TopLocations";
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
@@ -27,9 +28,12 @@ export default function Home() {
       </div>
 
       {/* ── MEET OUR TOP TUTORS ───────────────────────────────────────────── */}
-      <div id="tutors">
+      <div id="tutors" className="overflow-visible">
         <TopTutors />
       </div>
+
+      {/* ── TOP LOCATIONS ───────────────────────────────────────────────── */}
+      <TopLocations />
 
       {/* ── STATS BANNER ──────────────────────────────────────────────────── */}
       <StatsBanner />
