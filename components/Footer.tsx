@@ -8,10 +8,7 @@ import {
     IconBrandYoutube,
     IconMail,
     IconMapPin,
-    IconPhone,
-    IconSchool,
-    IconArrowRight,
-    IconSend
+    IconPhone
 } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,17 +54,19 @@ const footerLinks = {
 };
 
 const socialLinks = [
-    { icon: IconBrandYoutube, href: "#", color: "hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
+    { icon: IconBrandYoutube, href: "https://www.youtube.com/@learninghub24-e1w", color: "hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
     { icon: IconBrandInstagram, href: "#", color: "hover:bg-pink-500/20 hover:text-pink-400 hover:border-pink-500/30" },
     { icon: IconBrandFacebook, href: "#", color: "hover:bg-blue-500/20 hover:text-blue-400 hover:border-blue-500/30" },
-    { icon: IconBrandLinkedin, href: "#", color: "hover:bg-sky-500/20 hover:text-sky-400 hover:border-sky-500/30" },
+    { icon: IconBrandLinkedin, href: "https://www.linkedin.com/in/learning-hub-6082543b8", color: "hover:bg-sky-500/20 hover:text-sky-400 hover:border-sky-500/30" },
 ];
 
-const legalLinks = [
+export const legalLinks = [
     { text: "Cookie Policy", href: "/cookie-policy" },
     { text: "Copyright Policy", href: "/copyright-policy" },
     { text: "Refund and Cancellation", href: "/refund-policy" },
     { text: "Disclaimer", href: "/disclaimer" },
+    { text: "privacy Policy", href: "/privacyPolicy" },
+    { text: "Terms & Conditions", href: "/termsAndConditions" },
 ];
 
 export default function Footer() {

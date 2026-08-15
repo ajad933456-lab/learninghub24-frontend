@@ -15,7 +15,7 @@ import {
   IconX,
   IconToggleLeft,
   IconToggleRight,
-  IconCoin,
+  IconCoinRupee,
 } from '@tabler/icons-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,7 @@ export default function AdminUserDetailPage({ params }: PageProps) {
   const [creditDelta, setCreditDelta] = useState('');
   const [creditReason, setCreditReason] = useState('');
   const [adjustingCredits, setAdjustingCredits] = useState(false);
-  const [creditMsg, setCreditMsg] = useState<{type: 'success' | 'error', text: string} | null>(null);
+  const [creditMsg, setCreditMsg] = useState<{ type: 'success' | 'error', text: string } | null>(null);
 
   useEffect(() => {
     adminApi
@@ -66,9 +66,9 @@ export default function AdminUserDetailPage({ params }: PageProps) {
     setAdjustingCredits(true);
     setCreditMsg(null);
     try {
-      await adminApi.adjustTeacherCredits(user._id, { 
-        delta: Number(creditDelta), 
-        reason: creditReason 
+      await adminApi.adjustTeacherCredits(user._id, {
+        delta: Number(creditDelta),
+        reason: creditReason
       });
       setCreditMsg({ type: 'success', text: 'Credits adjusted successfully.' });
       setCreditDelta('');
@@ -147,11 +147,11 @@ export default function AdminUserDetailPage({ params }: PageProps) {
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary text-xl font-bold">
             {user.fullName
               ? user.fullName
-                  .split(' ')
-                  .map((n) => n[0])
-                  .join('')
-                  .slice(0, 2)
-                  .toUpperCase()
+                .split(' ')
+                .map((n) => n[0])
+                .join('')
+                .slice(0, 2)
+                .toUpperCase()
               : 'U'}
           </div>
 
@@ -162,9 +162,8 @@ export default function AdminUserDetailPage({ params }: PageProps) {
                 {user.role}
               </Badge>
               <span
-                className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                  statusColor[user.profileStatus] ?? ''
-                }`}
+                className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusColor[user.profileStatus] ?? ''
+                  }`}
               >
                 {user.profileStatus.replace('_', ' ')}
               </span>
@@ -230,14 +229,14 @@ export default function AdminUserDetailPage({ params }: PageProps) {
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
           <div className="flex items-center gap-3 border-b border-border pb-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
-              <IconCoin size={20} />
+              <IconCoinRupee size={20} />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-foreground">Adjust Enquiry Credits</h3>
-              <p className="text-sm text-muted-foreground">Add or remove credits from this teacher's account.</p>
+              <h3 className="text-lg font-bold text-foreground">Adjust Enquiries</h3>
+              <p className="text-sm text-muted-foreground">Add or remove Enquiries from this teacher's account.</p>
             </div>
           </div>
-          
+
           {creditMsg && (
             <div className={`p-3 rounded-lg text-sm border ${creditMsg.type === 'success' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
               {creditMsg.text}
@@ -247,7 +246,7 @@ export default function AdminUserDetailPage({ params }: PageProps) {
           <form onSubmit={handleAdjustCredits} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">Credit Delta</label>
+                <label className="text-sm font-medium text-foreground">Change in Enquiry</label>
                 <input
                   type="number"
                   required

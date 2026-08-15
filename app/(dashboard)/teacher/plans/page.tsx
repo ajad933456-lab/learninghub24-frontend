@@ -5,13 +5,14 @@ export const dynamic = 'force-dynamic';
 
 import { useEffect, useState } from 'react';
 import Script from 'next/script';
-import { IconCoin, IconLoader2, IconCheck } from '@tabler/icons-react';
+import { IconCoinRupee, IconLoader2, IconCheck } from '@tabler/icons-react';
 import { PlanCard } from '@/components/ui/plan-card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { planApi, paymentApi, teacherApi } from '@/lib/api';
 import type { Plan } from '@/lib/types';
 import { useAuth } from '@/contexts/AuthContext';
+import { gstAmount } from '@/lib/utils';
 
 declare global {
   interface Window {
@@ -58,7 +59,7 @@ export default function TeacherPlansPage() {
         amount: order.amount,
         currency: order.currency,
         name: 'LearningHub24',
-        description: `${plan.name} Plan — ${plan.credits} credits`,
+        description: `${plan.name} Plan — ${plan.credits} Enquiries`,
         order_id: order.id,
         handler: async (response: {
           razorpay_order_id: string;
@@ -186,13 +187,13 @@ export default function TeacherPlansPage() {
 
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-xl font-bold text-foreground">Buy Enquiry Credits</h2>
+          <h2 className="text-xl font-bold text-foreground">Buy Enquiries</h2>
           {credits !== null && (
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 w-fit">
-                <IconCoin size={16} className="text-primary" />
+                <IconCoinRupee size={16} className="text-primary" />
                 <span className="text-sm font-semibold text-foreground">
-                  Current balance: <span className="text-primary">{credits}</span> credits
+                  Current balance: <span className="text-primary">{credits}</span> Enquiries
                 </span>
               </div>
               <Button variant="outline" size="sm" onClick={() => setShowCustomModal(true)}>Custom Payment</Button>
@@ -201,7 +202,7 @@ export default function TeacherPlansPage() {
         </div>
 
         <p className="text-sm text-muted-foreground">
-          Each credit unlocks one student&apos;s full contact information. Credits never expire.
+          Each credit unlocks one student&apos;s full contact information. Enquiries never expire.
         </p>
 
         {/* Success message */}
@@ -213,7 +214,7 @@ export default function TeacherPlansPage() {
             <div>
               <p className="text-sm font-semibold text-green-800">Payment Successful!</p>
               <p className="text-sm text-green-700">
-                {successPlan} plan credits have been added to your account.
+                {successPlan} plan Enquiries have been added to your account.
               </p>
             </div>
           </div>
@@ -281,6 +282,12 @@ export default function TeacherPlansPage() {
                       value={customAmount}
                       onChange={(e) => setCustomAmount(e.target.value)}
                     />
+                    {Number(customAmount) > 0 && (
+                      <p className="text-xs text-amber-600 font-medium">
+                        + ₹{Math.round(gstAmount(Number(customAmount) * 100) / 100)} GST (18%)
+                        &nbsp;· Total ₹{Math.round(Number(customAmount) + gstAmount(Number(customAmount) * 100) / 100)}
+                      </p>
+                    )}
                   </div>
 
                   <Button

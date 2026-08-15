@@ -5,9 +5,7 @@ import {
     IconBrandLinkedin,
     IconBrandWhatsapp,
     IconBrandYoutube,
-    IconCheck,
     IconProgressCheck,
-    IconSchool,
 } from "@tabler/icons-react";
 import { buttonVariants } from "../ui/button";
 import Link from "next/link";
@@ -21,10 +19,10 @@ const highlights = [
 ];
 
 const socials = [
-    { icon: IconBrandYoutube, href: "#", label: "YouTube" },
+    { icon: IconBrandYoutube, href: "https://www.youtube.com/@learninghub24-e1w", label: "YouTube" },
     { icon: IconBrandInstagram, href: "#", label: "Instagram" },
     { icon: IconBrandFacebook, href: "#", label: "Facebook" },
-    { icon: IconBrandLinkedin, href: "#", label: "LinkedIn" },
+    { icon: IconBrandLinkedin, href: "https://www.linkedin.com/in/learning-hub-6082543b8", label: "LinkedIn" },
 ];
 
 export default function CtaBanner() {

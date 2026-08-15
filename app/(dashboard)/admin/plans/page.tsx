@@ -110,7 +110,7 @@ export default function AdminPlansPage() {
             <thead className="bg-muted/40">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Name</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Credits</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Enquiries</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Price</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Active</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Actions</th>

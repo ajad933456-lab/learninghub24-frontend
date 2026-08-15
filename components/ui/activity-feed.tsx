@@ -7,10 +7,11 @@ import {
   IconX,
   IconShoppingBag,
   IconSearch,
-  IconCoin,
+  IconCoinRupee,
   IconAlertCircle,
   IconUserCheck,
   IconUserX,
+  IconCreditCard,
 } from '@tabler/icons-react';
 import type { ActivityLog, ActivityType } from '@/lib/types';
 
@@ -26,7 +27,7 @@ const activityConfig: Record<
   teacher_approved: { icon: <IconUserCheck size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
   teacher_rejected: { icon: <IconUserX size={14} />, color: 'text-red-600', bg: 'bg-red-100' },
   query_posted: { icon: <IconSearch size={14} />, color: 'text-violet-600', bg: 'bg-violet-100' },
-  query_unlocked: { icon: <IconCoin size={14} />, color: 'text-yellow-600', bg: 'bg-yellow-100' },
+  query_unlocked: { icon: <IconCoinRupee size={14} />, color: 'text-yellow-600', bg: 'bg-yellow-100' },
   payment_initiated: { icon: <IconShoppingBag size={14} />, color: 'text-sky-600', bg: 'bg-sky-100' },
   payment_success: { icon: <IconCheck size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
   payment_failed: { icon: <IconX size={14} />, color: 'text-red-600', bg: 'bg-red-100' },
@@ -34,8 +35,9 @@ const activityConfig: Record<
   user_suspended: { icon: <IconAlertCircle size={14} />, color: 'text-red-600', bg: 'bg-red-100' },
   user_activated: { icon: <IconCheck size={14} />, color: 'text-green-600', bg: 'bg-green-100' },
   query_created: { icon: <IconSearch size={14} />, color: 'text-violet-600', bg: 'bg-violet-100' },
-  payment_made: { icon: <IconCoin size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
-  credits_adjusted: { icon: <IconCoin size={14} />, color: 'text-amber-600', bg: 'bg-amber-100' },
+  payment_made: { icon: <IconCoinRupee size={14} />, color: 'text-emerald-600', bg: 'bg-emerald-100' },
+  guest_payment_made: { icon: <IconCreditCard size={14} />, color: 'text-teal-600', bg: 'bg-teal-100' },
+  credits_adjusted: { icon: <IconCoinRupee size={14} />, color: 'text-amber-600', bg: 'bg-amber-100' },
 };
 
 function timeAgo(date: string): string {
@@ -56,6 +58,9 @@ export function ActivityFeedItem({ activity }: { activity: ActivityLog }) {
     bg: 'bg-muted',
   };
 
+  // Extract payer object if present (guest_payment_made logs store payer details nested)
+  const payer = activity.metadata?.payer as Record<string, unknown> | undefined;
+
   return (
     <div className="flex items-start gap-3 py-3">
       <div
@@ -70,13 +75,37 @@ export function ActivityFeedItem({ activity }: { activity: ActivityLog }) {
           {activity.type} · {timeAgo(activity.createdAt)}
         </p>
 
-        {/* Render Metadata if present */}
-        {activity.metadata && Object.keys(activity.metadata).length > 0 && (
+        {/* Payer details — rendered as clean labeled pills */}
+        {payer && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {payer.fullName != null && (
+              <span className="inline-flex items-center gap-1 text-[11px] bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded">
+                <span className="font-medium">Name:</span> {String(payer.fullName)}
+              </span>
+            )}
+            {payer.email != null && (
+              <span className="inline-flex items-center gap-1 text-[11px] bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded">
+                <span className="font-medium">Email:</span> {String(payer.email)}
+              </span>
+            )}
+            {(payer.phone ?? payer.number) != null && (
+              <span className="inline-flex items-center gap-1 text-[11px] bg-violet-50 text-violet-800 border border-violet-200 px-2 py-0.5 rounded">
+                <span className="font-medium">Phone:</span> {String(payer.phone ?? payer.number)}
+              </span>
+            )}
+            {payer.amountINR != null && (
+              <span className="inline-flex items-center gap-1 text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">
+                ₹{String(payer.amountINR)}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Generic metadata pills for other activity types */}
+        {!payer && activity.metadata && Object.keys(activity.metadata).length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {Object.entries(activity.metadata).map(([key, value]) => {
-              // Skip null or undefined values
               if (value === null || value === undefined) return null;
-
               return (
                 <span
                   key={key}
@@ -84,7 +113,7 @@ export function ActivityFeedItem({ activity }: { activity: ActivityLog }) {
                 >
                   <span className="font-medium text-foreground/80">{key}:</span>
                   <span>
-                    {typeof value === "object"
+                    {typeof value === 'object'
                       ? JSON.stringify(value)
                       : String(value)}
                   </span>

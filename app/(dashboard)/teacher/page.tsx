@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { IconCoin, IconSearch, IconArrowRight, IconLoader2, IconAlertCircle } from '@tabler/icons-react';
+import { IconCoinRupee, IconSearch, IconArrowRight, IconLoader2, IconAlertCircle } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { teacherApi, queryApi } from '@/lib/api';
@@ -58,10 +58,10 @@ export default function TeacherDashboard() {
       <div className="rounded-2xl border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-transparent p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-center gap-3.5">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 shrink-0">
-            <IconCoin size={26} className="text-primary" />
+            <IconCoinRupee size={26} className="text-primary" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Enquiry Credits</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Enquiry</p>
             {loading ? (
               <IconLoader2 size={20} className="animate-spin text-primary mt-1" />
             ) : (
@@ -75,7 +75,7 @@ export default function TeacherDashboard() {
           </Link>
           <Link href="/teacher/plans" className="flex-1 sm:flex-initial">
             <Button className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm" size="sm" id="btn-buy-credits">
-              Buy credits
+              Buy Enquiries
             </Button>
           </Link>
         </div>

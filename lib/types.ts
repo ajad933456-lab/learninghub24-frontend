@@ -136,12 +136,13 @@ export type PaymentStatus = 'created' | 'paid' | 'failed' | 'refunded';
 
 export interface Payment {
   _id: string;
-  teacher: string | User;
+  teacher?: string | User;   // undefined for guest payments
   plan?: string | Plan;
-  paymentType?: 'plan' | 'custom';
+  paymentType?: 'plan' | 'custom' | 'guest';
   customDetails?: {
     email?: string;
     number?: string;
+    phone?: string;
     fullName?: string;
   };
   razorpayOrderId: string;
@@ -229,6 +230,7 @@ export type ActivityType =
   | 'user_activated'
   | 'query_created'
   | 'payment_made'
+  | 'guest_payment_made'
   | 'credits_adjusted';
 
 export interface ActivityLog {

@@ -8,12 +8,19 @@ import { IconLoader2, IconEye } from '@tabler/icons-react';
 import { adminApi } from '@/lib/api';
 import type { Payment, User, Plan } from '@/lib/types';
 import { PaymentDetailsModal } from '@/components/ui/payment-details-modal';
+import { gstAmount, formatINR } from '@/lib/utils';
 
 const statusColor: Record<string, string> = {
   paid: 'border-green-200 bg-green-100 text-green-700',
   failed: 'border-red-200 bg-red-100 text-red-700',
   created: 'border-gray-200 bg-gray-100 text-gray-600',
   refunded: 'border-amber-200 bg-amber-100 text-amber-700',
+};
+
+const typeColor: Record<string, string> = {
+  plan: 'border-blue-200 bg-blue-50 text-blue-700',
+  custom: 'border-violet-200 bg-violet-50 text-violet-700',
+  guest: 'border-teal-200 bg-teal-50 text-teal-700',
 };
 
 export default function AdminPaymentsPage() {
@@ -45,10 +52,11 @@ export default function AdminPaymentsPage() {
           <table className="w-full min-w-[600px] text-sm">
             <thead className="bg-muted/40">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Teacher</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Payer</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Type</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Plan</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Amount</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Credits</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Enquies</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Status</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase">Date</th>
                 <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase">Actions</th>
@@ -56,22 +64,35 @@ export default function AdminPaymentsPage() {
             </thead>
             <tbody className="divide-y divide-border bg-card">
               {payments.length === 0 ? (
-                <tr><td colSpan={6} className="py-8 text-center text-muted-foreground text-sm">No payments yet.</td></tr>
+                <tr><td colSpan={8} className="py-8 text-center text-muted-foreground text-sm">No payments yet.</td></tr>
               ) : (
                 payments.map((p) => {
-                  const teacher = p.teacher as User;
+                  const teacher = typeof p.teacher === 'object' ? p.teacher as User : null;
                   const plan = p.plan as Plan;
+                  // For guest payments, fall back to customDetails for display
+                  const displayName = teacher?.fullName ?? p.customDetails?.fullName ?? '—';
+                  const displayEmail = teacher?.email ?? p.customDetails?.email ?? p.customDetails?.phone ?? '';
                   return (
                     <tr key={p._id} className="hover:bg-muted/20">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-foreground">{typeof teacher === 'object' ? teacher.fullName : '—'}</p>
-                        <p className="text-xs text-muted-foreground">{typeof teacher === 'object' ? teacher.email : ''}</p>
+                        <p className="font-medium text-foreground">{displayName}</p>
+                        <p className="text-xs text-muted-foreground">{displayEmail}</p>
+                      </td>
+                      <td className="px-4 py-3">
+                        {p.paymentType && (
+                          <span className={`rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${typeColor[p.paymentType] ?? ''}`}>
+                            {p.paymentType}
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-foreground">{typeof plan === 'object' ? plan.name : '—'}</td>
-                      <td className="px-4 py-3 font-semibold text-foreground">₹{Math.round(p.amount / 100)}</td>
+                      <td className="px-4 py-3">
+                        <p className="font-semibold text-foreground">{formatINR(p.amount)}</p>
+                        <p className="text-xs text-amber-600 font-medium">+{formatINR(gstAmount(p.amount))} GST (18%)</p>
+                      </td>
                       <td className="px-4 py-3 text-foreground">{p.creditsGranted}</td>
                       <td className="px-4 py-3">
-                        <span className={`rounded-full border px-2 py-0.5 text-xs font-medium ${statusColor[p.status] ?? ''}`}>{p.status}</span>
+                        <span className={`rounded-full border px-2 py-0.5 text-xs font-medium text-nowrap ${statusColor[p.status] ?? ''}`}>{p.status}</span>
                       </td>
                       <td className="px-4 py-3 text-muted-foreground text-xs">
                         {p.paidAt

@@ -35,16 +35,14 @@ export const spotlightVideos: SpotlightVideo[] = [
         tag: "Home Tuition",
     },
     {
-        type: "image",
-        image:
-            "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+        type: "video",
+        youtubeId: "h96dd-a_J1s",
         title: "Interactive Classroom Learning",
         tag: "Classroom Session",
     },
     {
-        type: "image",
-        image:
-            "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=800&q=80",
+        type: "video",
+        youtubeId: "VOQFz_1E2uc",
         title: "Concepts Explained Simply",
         tag: "Online Class",
     },

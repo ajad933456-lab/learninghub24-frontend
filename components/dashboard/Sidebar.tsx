@@ -18,7 +18,7 @@ import {
   IconChalkboard,
   IconPackage,
   IconSchool,
-  IconCoin,
+  IconCoinRupee,
 } from '@tabler/icons-react';
 import { useAuth } from '@/contexts/AuthContext';
 import type { UserRole } from '@/lib/types';
@@ -41,7 +41,7 @@ const navByRole: Record<UserRole, NavItem[]> = {
     { href: '/teacher/queries', label: 'Browse Queries', icon: <IconSearch size={18} /> },
     { href: '/teacher/queries/unlocked', label: 'Unlocked Queries', icon: <IconClipboardList size={18} /> },
     { href: '/teacher/plans', label: 'Buy Credits', icon: <IconCreditCard size={18} /> },
-    { href: '/teacher/credits', label: 'Credit History', icon: <IconCoin size={18} /> },
+    { href: '/teacher/credits', label: 'Credit History', icon: <IconCoinRupee size={18} /> },
     { href: '/teacher/courses', label: 'My Courses', icon: <IconBook size={18} /> },
     { href: '/teacher/profile', label: 'Profile', icon: <IconUser size={18} /> },
     { href: '/teacher/notifications', label: 'Notifications', icon: <IconBell size={18} /> },
@@ -113,11 +113,10 @@ export function Sidebar({ role, mobileOpen = false, onCloseMobile }: SidebarProp
               href={item.href}
               onClick={() => onCloseMobile?.()}
               id={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all ${
-                isActive
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all ${isActive
                   ? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-sm font-semibold'
                   : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
-              }`}
+                }`}
             >
               {item.icon}
               {item.label}

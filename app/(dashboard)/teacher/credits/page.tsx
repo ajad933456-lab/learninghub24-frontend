@@ -4,10 +4,11 @@ export const dynamic = 'force-dynamic';
 
 
 import { useEffect, useState } from 'react';
-import { IconCoin, IconLoader2, IconArrowUp, IconArrowDown, IconEye } from '@tabler/icons-react';
+import { IconCoinRupee, IconLoader2, IconArrowUp, IconArrowDown, IconEye } from '@tabler/icons-react';
 import { teacherApi, paymentApi } from '@/lib/api';
 import type { Payment, EnquiryTransaction, Plan } from '@/lib/types';
 import { PaymentDetailsModal } from '@/components/ui/payment-details-modal';
+import { gstAmount, formatINR } from '@/lib/utils';
 
 export default function TeacherCreditsPage() {
   const [credits, setCredits] = useState<number | null>(null);
@@ -31,12 +32,12 @@ export default function TeacherCreditsPage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-bold text-foreground">Credits & Payment History</h2>
+      <h2 className="text-xl font-bold text-foreground">Enquiries & Payment History</h2>
 
       {/* Balance card */}
       <div className="rounded-2xl bg-gradient-to-r from-primary to-primary/80 p-6 text-primary-foreground">
         <div className="flex items-center gap-3 mb-3">
-          <IconCoin size={24} />
+          <IconCoinRupee size={24} />
           <span className="text-sm font-medium opacity-90">Current Balance</span>
         </div>
         {loading ? (
@@ -44,7 +45,7 @@ export default function TeacherCreditsPage() {
         ) : (
           <p className="text-5xl font-extrabold">{credits ?? 0}</p>
         )}
-        <p className="text-sm opacity-75 mt-1">enquiry credits</p>
+        <p className="text-sm opacity-75 mt-1">Enquiries</p>
       </div>
 
       {/* Tabs */}
@@ -114,7 +115,10 @@ export default function TeacherCreditsPage() {
                     </p>
                   </div>
                   <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border gap-2 sm:gap-1">
-                    <p className="text-sm font-bold text-foreground">₹{priceINR}</p>
+                    <div className="text-right">
+                      <p className="text-sm font-bold text-foreground">{formatINR(payment.amount)}</p>
+                      <p className="text-xs text-amber-600 font-medium">+{formatINR(gstAmount(payment.amount))} GST (18%)</p>
+                    </div>
                     <div className="flex items-center gap-2">
                       <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${payment.status === 'paid' ? 'border-emerald-200 bg-emerald-100 text-emerald-700' :
                         payment.status === 'failed' ? 'border-rose-200 bg-rose-100 text-rose-700' :

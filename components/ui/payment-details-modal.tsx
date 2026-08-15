@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { Payment, User, Plan } from '@/lib/types';
+import { gstAmount, formatINR } from '@/lib/utils';
 
 interface PaymentDetailsModalProps {
   payment: Payment | null;
@@ -36,7 +37,13 @@ export function PaymentDetailsModal({ payment, open, onOpenChange }: PaymentDeta
             <span className="font-medium text-right capitalize text-foreground">{payment.status}</span>
 
             <span className="text-muted-foreground">Amount</span>
-            <span className="font-medium text-right text-foreground">₹{Math.round(payment.amount / 100)} {payment.currency}</span>
+            <span className="font-medium text-right text-foreground">{formatINR(payment.amount)} {payment.currency}</span>
+
+            <span className="text-muted-foreground">GST (18%)</span>
+            <span className="font-medium text-right text-amber-600">+{formatINR(gstAmount(payment.amount))}</span>
+
+            <span className="text-muted-foreground">Total (incl. GST)</span>
+            <span className="font-medium text-right text-foreground">{formatINR(payment.amount + gstAmount(payment.amount))}</span>
 
             <span className="text-muted-foreground">Created At</span>
             <span className="font-medium text-right text-foreground">
@@ -88,7 +95,7 @@ export function PaymentDetailsModal({ payment, open, onOpenChange }: PaymentDeta
               <span className="font-semibold col-span-2 text-foreground mb-1">Plan Details</span>
               <span className="text-muted-foreground">Plan Name</span>
               <span className="font-medium text-right text-foreground">{plan.name}</span>
-              <span className="text-muted-foreground">Credits</span>
+              <span className="text-muted-foreground">Enquiries</span>
               <span className="font-medium text-right text-foreground">{plan.credits}</span>
             </div>
           )}

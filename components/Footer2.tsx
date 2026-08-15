@@ -50,17 +50,19 @@ const boards = [
 ];
 
 const socialLinks = [
-    { icon: IconBrandYoutube, href: "#", label: "YouTube", color: "text-red-600 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
-    { icon: IconBrandLinkedin, href: "#", label: "LinkedIn", color: "text-sky-700 hover:bg-sky-500/20 hover:text-sky-400 hover:border-sky-500/30" },
+    { icon: IconBrandYoutube, href: "https://www.youtube.com/@learninghub24-e1w", label: "YouTube", color: "text-red-600 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
+    { icon: IconBrandLinkedin, href: "https://www.linkedin.com/in/learning-hub-6082543b8", label: "LinkedIn", color: "text-sky-700 hover:bg-sky-500/20 hover:text-sky-400 hover:border-sky-500/30" },
     { icon: IconBrandInstagram, href: "#", label: "Instagram", color: "text-pink-600 hover:bg-pink-500/20 hover:text-pink-400 hover:border-pink-500/30" },
     { icon: IconBrandFacebook, href: "#", label: "Facebook", color: "text-blue-600 hover:bg-blue-500/20 hover:text-blue-400 hover:border-blue-500/30" },
 ];
 
-const legalLinks = [
-    { text: "Cookie Policy", href: "/cookiePolicy" },
-    { text: "Copyright Policy", href: "/copyrightPolicy" },
-    { text: "Refund and Cancellation", href: "/refundAndCancellation" },
+export const legalLinks = [
+    { text: "Cookie Policy", href: "/cookie-policy" },
+    { text: "Copyright Policy", href: "/copyright-policy" },
+    { text: "Refund and Cancellation", href: "/refund-policy" },
     { text: "Disclaimer", href: "/disclaimer" },
+    { text: "privacy Policy", href: "/privacyPolicy" },
+    { text: "Terms & Conditions", href: "/termsAndConditions" },
 ];
 
 export default function Footer2() {
@@ -194,7 +196,7 @@ export default function Footer2() {
                                 <IconBrandWhatsapp size={18} className="text-orange-400 shrink-0 mt-1" />
                                 <div>
                                     <p className="font-semibold text-white">WhatsApp</p>
-                                    <p>+91 9310499843</p>
+                                    <p>+91 8178312085</p>
                                 </div>
                             </li>
                             <li className="flex gap-3 items-start">
@@ -211,7 +213,7 @@ export default function Footer2() {
             </div>
 
             {/* Bottom Bar */}
-            <div className="relative border-t border-white/20">
+            <div className="relative border m-4 rounded-2xl bg-card/10 border-white/20">
                 <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                     <div className="flex flex-col items-center gap-4 text-center">
                         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -219,7 +221,7 @@ export default function Footer2() {
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className="text-sm text-white/90 hover:text-white transition-colors"
+                                    className="text-sm text-white/90 hover:text-white border-l pl-4 transition-colors"
                                 >
                                     {item.text}
                                 </Link>

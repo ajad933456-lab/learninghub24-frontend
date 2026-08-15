@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import StickyWhatsapp from "@/components/StickyWhatsapp";
 import { AuthProvider } from "@/contexts/AuthContext";
-import Footer2 from "@/components/home/Footer2";
+import Footer2 from "@/components/Footer2";
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' });
 

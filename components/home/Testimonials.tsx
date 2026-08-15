@@ -10,7 +10,7 @@ const testimonials = [
         name: "Ananya P.",
         role: "Class 12th Student",
         initials: "AP",
-        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+        avatar: "/students/student1.png",
     },
     {
         rating: 5,
@@ -18,7 +18,7 @@ const testimonials = [
         name: "Rahul T.",
         role: "JEE Aspirant",
         initials: "RT",
-        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+        avatar: "/students/student2.png",
     },
     {
         rating: 5,
@@ -26,7 +26,7 @@ const testimonials = [
         name: "Sneha M.",
         role: "B.A. Student",
         initials: "SM",
-        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+        avatar: "/students/student3.png",
     },
 ];
 

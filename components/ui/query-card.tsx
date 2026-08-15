@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { queryApi } from '@/lib/api';
 import { ApiError } from '@/lib/api';
+import { timeAgo } from '@/lib/utils';
 import type { Query, User } from '@/lib/types';
 
 interface QueryCardProps {
@@ -101,9 +102,12 @@ export function QueryCard({ query, isOwn, onUnlockSuccess, onInsufficientCredits
           <IconCurrencyRupee size={12} />
           {query.budget}/hr
         </span>
-        <span className="flex items-center gap-1">
+        <span
+          className="flex items-center gap-1"
+          title={new Date(query.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+        >
           <IconClock size={12} />
-          {new Date(query.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+          {timeAgo(query.createdAt)} ({new Date(query.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })})
         </span>
       </div>
 

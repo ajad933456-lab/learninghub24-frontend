@@ -1,10 +1,9 @@
 import { IconBrandWhatsapp, IconMail, IconMapPin, IconPhone } from "@tabler/icons-react";
 import Link from "next/link";
-import React from "react";
 
 export default function ContactUs() {
   const whatsappNumber = "918178312085";
-  const emailAddress = "ajad933456@gmail.com";
+  const emailAddress = "Info@Learninghub24.com";
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center py-16 px-4 sm:px-6 lg:px-8">

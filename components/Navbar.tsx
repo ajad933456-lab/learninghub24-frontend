@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { IconBell, IconMenu2, IconLayoutDashboard, IconLogout, IconLogin, IconUserPlus } from '@tabler/icons-react';
+import { IconBell, IconMenu2, IconLayoutDashboard, IconLogout, IconLogin, IconUserPlus, IconCreditCard } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -11,6 +11,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,6 +22,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { notificationApi } from '@/lib/api';
 import type { Notification } from '@/lib/types';
+import { legalLinks } from './Footer2';
+import PublicPaymentModal from './PublicPaymentModal';
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -34,6 +39,7 @@ export default function Navbar() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotifs, setShowNotifs] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [showPayModal, setShowPayModal] = useState(false);
 
   // Fetch notifications on mount if user is logged in
   useEffect(() => {
@@ -73,14 +79,6 @@ export default function Navbar() {
           <div className="flex h-14 w-14 items-center justify-center text-white overflow-hidden rounded-full">
             <Image src="/logo.jpeg" height={50} width={50} alt="Logo" />
           </div>
-          {/* <div className="leading-tight">
-            <p className="text-sm font-black tracking-tight text-foreground">
-              LEARNING<span className="text-primary">HUB</span>24
-            </p>
-            <p className="text-[9px] font-medium tracking-widest text-muted-foreground">
-              — BRIGHT FUTURE —
-            </p>
-          </div> */}
         </Link>
 
         {/* Desktop nav links */}
@@ -95,6 +93,26 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="text-sm font-medium transition-colors hover:text-primary text-foreground/70 outline-none cursor-pointer flex items-center gap-1">
+              More
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border w-40 text-white">
+              {legalLinks.map((link) => (
+                <DropdownMenuItem key={link.text} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
+                  {link.text}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <button
+            id="nav-pay-now"
+            onClick={() => setShowPayModal(true)}
+            className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
+          >
+            <IconCreditCard size={15} />
+            Pay Now
+          </button>
         </nav>
 
         {/* Actions */}
@@ -251,14 +269,33 @@ export default function Navbar() {
             >
               <IconMenu2 size={20} />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuContent align="end" className="w-56 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border text-white">
               {/* Nav links */}
               <DropdownMenuGroup>
                 {NAV_LINKS.map((link) => (
-                  <DropdownMenuItem key={link.label} render={<Link href={link.href} />}>
+                  <DropdownMenuItem key={link.label} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
                     {link.label}
                   </DropdownMenuItem>
                 ))}
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger className="text-white focus:text-white focus:bg-white/10 cursor-pointer">
+                    More
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="w-48 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border text-white">
+                    {legalLinks.map((link) => (
+                      <DropdownMenuItem key={link.text} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
+                        {link.text}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+                <DropdownMenuItem
+                  className="text-white focus:text-white focus:bg-white/10 cursor-pointer font-semibold"
+                  onClick={() => setShowPayModal(true)}
+                >
+                  <IconCreditCard size={14} className="mr-2" />
+                  Pay Now
+                </DropdownMenuItem>
               </DropdownMenuGroup>
 
               <DropdownMenuSeparator />
@@ -266,13 +303,13 @@ export default function Navbar() {
               {/* Auth actions */}
               {user ? (
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel className="text-xs text-muted-foreground">{user.fullName}</DropdownMenuLabel>
-                  <DropdownMenuItem render={<Link href={`/${user.role}`} />}>
+                  <DropdownMenuLabel className="text-xs text-white/70">{user.fullName}</DropdownMenuLabel>
+                  <DropdownMenuItem className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={`/${user.role}`} />}>
                     <IconLayoutDashboard size={14} className="mr-2" />
                     Dashboard
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    className="text-destructive focus:text-destructive"
+                    className="text-red-400 focus:text-red-300 focus:bg-white/10 cursor-pointer"
                     onClick={handleSignOut}
                   >
                     <IconLogout size={14} className="mr-2" />
@@ -281,11 +318,11 @@ export default function Navbar() {
                 </DropdownMenuGroup>
               ) : (
                 <DropdownMenuGroup>
-                  <DropdownMenuItem render={<Link href="/login" />}>
+                  <DropdownMenuItem className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href="/login" />}>
                     <IconLogin size={14} className="mr-2" />
                     Sign in
                   </DropdownMenuItem>
-                  <DropdownMenuItem render={<Link href="/register" />}>
+                  <DropdownMenuItem className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href="/register" />}>
                     <IconUserPlus size={14} className="mr-2" />
                     Sign up
                   </DropdownMenuItem>
@@ -297,6 +334,7 @@ export default function Navbar() {
       </div>
 
 
+      <PublicPaymentModal open={showPayModal} onOpenChange={setShowPayModal} />
     </header>
   );
 }

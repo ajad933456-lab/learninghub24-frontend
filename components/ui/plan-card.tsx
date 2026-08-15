@@ -1,8 +1,9 @@
 'use client';
 
-import { IconCoin, IconCheck, IconLoader2 } from '@tabler/icons-react';
+import { IconCoinRupee, IconCheck, IconLoader2 } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import type { Plan } from '@/lib/types';
+import { gstAmount, formatINR } from '@/lib/utils';
 
 interface PlanCardProps {
   plan: Plan;
@@ -37,6 +38,8 @@ const tierStyles: Record<string, { ring: string; badge: string; icon: string }> 
 export function PlanCard({ plan, highlighted, loading, onSelect }: PlanCardProps) {
   const style = tierStyles[plan.name] ?? tierStyles.Custom;
   const priceINR = Math.round(plan.price / 100);
+  const gstInPaise = gstAmount(plan.price);
+  const gstINR = Math.round(gstInPaise / 100);
 
   return (
     <div
@@ -69,11 +72,11 @@ export function PlanCard({ plan, highlighted, loading, onSelect }: PlanCardProps
       {/* Credits */}
       <div className="flex items-center gap-2">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-          <IconCoin size={20} className="text-primary" />
+          <IconCoinRupee size={20} className="text-primary" />
         </div>
         <div>
           <p className="text-2xl font-extrabold text-foreground">{plan.credits}</p>
-          <p className="text-xs text-muted-foreground">enquiry credits</p>
+          <p className="text-xs text-muted-foreground">Enquiries</p>
         </div>
       </div>
 
@@ -85,7 +88,7 @@ export function PlanCard({ plan, highlighted, loading, onSelect }: PlanCardProps
         </li>
         <li className="flex items-center gap-2">
           <IconCheck size={14} className="text-primary shrink-0" />
-          Credits never expire
+          Enquiries never expire
         </li>
         <li className="flex items-center gap-2">
           <IconCheck size={14} className="text-primary shrink-0" />
@@ -96,8 +99,13 @@ export function PlanCard({ plan, highlighted, loading, onSelect }: PlanCardProps
       {/* Price + CTA */}
       <div className="space-y-3">
         <div>
-          <span className="text-3xl font-extrabold text-foreground">₹{priceINR}</span>
-          <span className="text-sm text-muted-foreground ml-1">one-time</span>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-3xl font-extrabold text-foreground">₹{priceINR}</span>
+            <span className="text-sm text-muted-foreground">one-time</span>
+          </div>
+          <p className="mt-0.5 text-xs text-amber-600 font-medium">
+            + ₹{gstINR} GST (18%) · Total ₹{priceINR + gstINR}
+          </p>
         </div>
         <Button
           className="w-full bg-primary text-primary-foreground hover:bg-primary/90"

@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 import { useEffect, useState, useCallback } from 'react';
 import {
-  IconUsers, IconChalkboard, IconClipboardList, IconCoin,
+  IconUsers, IconChalkboard, IconClipboardList, IconCoinRupee,
   IconLoader2, IconRefresh,
 } from '@tabler/icons-react';
 import { ActivityFeedItem } from '@/components/ui/activity-feed';
@@ -55,7 +55,7 @@ export default function AdminDashboard() {
       { label: 'Teachers', value: stats.users.teachers, icon: <IconChalkboard size={20} />, color: 'bg-primary/10 text-primary border-primary/20', href: '/admin/users?role=teacher' },
       { label: 'Pending Appr`oval', value: stats.teachers.pending, icon: <IconChalkboard size={20} />, color: 'bg-amber-50 text-amber-600 border-amber-100', href: '/admin/teachers' },
       { label: 'Open Queries', value: stats.queries.total, icon: <IconClipboardList size={20} />, color: 'bg-violet-50 text-violet-600 border-violet-100', href: '/admin/queries' },
-      { label: 'Total Revenue', value: stats.revenue.totalPaise, icon: <IconCoin size={20} />, color: 'bg-emerald-50 text-emerald-600 border-emerald-100', href: '/admin/payments' },
+      { label: 'Total Revenue', value: stats.revenue.totalPaise, icon: <IconCoinRupee size={20} />, color: 'bg-emerald-50 text-emerald-600 border-emerald-100', href: '/admin/payments' },
     ]
     : [];
 
