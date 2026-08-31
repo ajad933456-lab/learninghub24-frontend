@@ -74,7 +74,7 @@ export default function TopTutors() {
                                 key={tutor.name}
                                 className="pl-3 sm:pl-6 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 overflow-visible"
                             >
-                                <Card className="group relative flex flex-col justify-between w-full h-full overflow-hidden rounded-[2rem] border border-border/60 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl">
+                                <Card className="group relative flex flex-col justify-between w-full h-full overflow-hidden rounded-[2rem] border border-border/60 bg-card-primary transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl">
                                     {/* Ambient background glow */}
                                     <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-primary/10 transition-all duration-500 group-hover:scale-125 pointer-events-none" />
 
@@ -106,16 +106,16 @@ export default function TopTutors() {
                                             </div>
 
                                             {/* Name & Domain */}
-                                            <h3 className="font-bold text-xl sm:text-2xl text-card-foreground transition-colors group-hover:text-primary line-clamp-1 mt-1">
+                                            <h3 className="font-bold text-xl sm:text-2xl text-card-primary transition-colors group-hover:text-primary line-clamp-1 mt-1">
                                                 {tutor.name}
                                             </h3>
-                                            <p className="text-sm sm:text-base text-card font-medium line-clamp-1">
+                                            <p className="text-sm sm:text-base text-card-primary font-medium line-clamp-1">
                                                 {tutor.subject}
                                             </p>
 
                                             {/* Social Proof Stats */}
-                                            <div className="mt-1 flex items-center justify-center gap-2 text-sm sm:text-base text-card">
-                                                <IconUsers className="h-4 w-4 sm:h-5 sm:w-5 text-primary shrink-0" />
+                                            <div className="mt-1 flex items-center justify-center gap-2 text-sm sm:text-base text-card-primary">
+                                                <IconUsers className="h-4 w-4 sm:h-5 sm:w-5 text-card-primary shrink-0" />
                                                 <span>{tutor.students} Students</span>
                                             </div>
                                         </div>

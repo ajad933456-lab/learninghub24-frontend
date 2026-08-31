@@ -54,7 +54,7 @@ const footerLinks = {
 };
 
 const socialLinks = [
-    { icon: IconBrandYoutube, href: "https://www.youtube.com/@learninghub24-e1w", color: "hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
+    { icon: IconBrandYoutube, href: "https://www.youtube.com/@myhub24-e1w", color: "hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
     { icon: IconBrandInstagram, href: "#", color: "hover:bg-pink-500/20 hover:text-pink-400 hover:border-pink-500/30" },
     { icon: IconBrandFacebook, href: "#", color: "hover:bg-blue-500/20 hover:text-blue-400 hover:border-blue-500/30" },
     { icon: IconBrandLinkedin, href: "https://www.linkedin.com/in/learning-hub-6082543b8", color: "hover:bg-sky-500/20 hover:text-sky-400 hover:border-sky-500/30" },
@@ -71,9 +71,9 @@ export const legalLinks = [
 
 export default function Footer() {
     return (
-        <footer className="relative bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 text-slate-300 overflow-hidden border-t border-slate-800">
+        <footer className="relative bg-slate-950 text-slate-300 overflow-hidden border-t border-slate-800">
             {/* Main Footer Links Content */}
-            <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 lg:py-16">
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
 
                     {/* Brand Column */}
@@ -137,7 +137,7 @@ export default function Footer() {
                                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
                                     <IconMail size={14} />
                                 </div>
-                                <span className="pt-1">support@learninghub24.com</span>
+                                <span className="pt-1">support@myhub24.com</span>
                             </li>
                             <li className="flex gap-3 items-start">
                                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
@@ -168,7 +168,7 @@ export default function Footer() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
                         <p className="text-xs text-slate-500">
-                            © {new Date().getFullYear()} LearningHub24. All rights reserved.
+                            © {new Date().getFullYear()} myhub24. All rights reserved.
                         </p>
                         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                             {legalLinks.map((item) => (

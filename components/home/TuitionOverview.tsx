@@ -8,16 +8,10 @@ import {
     IconBooks,
     IconSchool,
     IconBuildingBank,
-    IconUsers,
     IconStar,
-    IconBrandWhatsapp,
-    IconArrowRight,
-    IconUserCheck,
     type IconProps,
 } from "@tabler/icons-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 
 type Tone = "green" | "blue" | "purple";
 
@@ -66,13 +60,6 @@ const CLASS_STAGES = [
 ];
 
 const BOARDS = ["CBSE", "ICSE", "State Boards", "International Curriculum"];
-
-const STATS = [
-    { icon: IconUsers, value: "50K+", label: "Happy Students" },
-    { icon: IconStar, value: "4.8/5", label: "Average Rating" },
-    { icon: IconUserCheck, value: "100+", label: "Expert Tutors" },
-    { icon: IconShieldCheck, value: "100%", label: "Safe & Secure" },
-];
 
 /** Small filled colored pill used across the subjects/classes/boards modules */
 interface PillProps {
@@ -124,7 +111,7 @@ function ModuleHeader({ icon: Icon, tone, title, count }: ModuleHeaderProps) {
     );
 }
 
-/** "LearningHub24" rendered with the site's two-tone wordmark treatment */
+/** "myhub24" rendered with the site's two-tone wordmark treatment */
 function Brand() {
     return (
         <>
@@ -342,42 +329,6 @@ export default function TuitionOverviewSection() {
                                     ))}
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Closing CTA */}
-                <div className="mt-20 overflow-hidden rounded-2xl bg-gradient-to-br from-green-800 via-green-800 to-green-900">
-                    <div className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12">
-                        <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
-                            Learn Better. Grow Confidently. Achieve More.
-                        </h3>
-                        <p className="max-w-2xl leading-relaxed text-green-50/90">
-                            At <Brand />, we&rsquo;re building a smarter and more accessible way for students
-                            to find the academic support they need. The right guidance can make a difference
-                            &mdash; let&rsquo;s find the right learning solution for your child.
-                        </p>
-
-                        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-                            <Link href="/register">
-                                <Button
-                                    size="lg"
-                                    className="rounded-full bg-amber-400 font-semibold text-green-950 hover:bg-amber-300"
-                                >
-                                    Find a Tutor
-                                    <IconArrowRight size={18} />
-                                </Button>
-                            </Link>
-                            <Link href="https://api.whatsapp.com/send/?phone=918178312085&text&type=phone_number&app_absent=0">
-                                <Button
-                                    size="lg"
-                                    variant="outline"
-                                    className="rounded-full border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
-                                >
-                                    <IconBrandWhatsapp size={18} />
-                                    Chat with us on WhatsApp
-                                </Button>
-                            </Link>
                         </div>
                     </div>
                 </div>

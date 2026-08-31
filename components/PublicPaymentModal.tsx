@@ -143,7 +143,7 @@ export default function PublicPaymentModal({ open, onOpenChange }: Props) {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: order.currency ?? 'INR',
-        name: 'LearningHub24',
+        name: 'myhub24',
         description: `Custom Payment - ₹${parsedAmount}`,
         order_id: order.id,
         handler: async (response: {

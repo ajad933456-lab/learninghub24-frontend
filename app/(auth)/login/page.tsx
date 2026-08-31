@@ -60,7 +60,7 @@ export default function LoginPage() {
             Welcome back
           </h1>
           <p className="text-sm text-muted-foreground">
-            Sign in to your LearningHub24 account
+            Sign in to your myhub24 account
           </p>
         </div>
 

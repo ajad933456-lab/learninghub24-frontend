@@ -50,7 +50,7 @@ const boards = [
 ];
 
 const socialLinks = [
-    { icon: IconBrandYoutube, href: "https://www.youtube.com/@learninghub24-e1w", label: "YouTube", color: "text-red-600 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
+    { icon: IconBrandYoutube, href: "https://www.youtube.com/@myhub24-e1w", label: "YouTube", color: "text-red-600 hover:bg-red-500/20 hover:text-red-400 hover:border-red-500/30" },
     { icon: IconBrandLinkedin, href: "https://www.linkedin.com/in/learning-hub-6082543b8", label: "LinkedIn", color: "text-sky-700 hover:bg-sky-500/20 hover:text-sky-400 hover:border-sky-500/30" },
     { icon: IconBrandInstagram, href: "#", label: "Instagram", color: "text-pink-600 hover:bg-pink-500/20 hover:text-pink-400 hover:border-pink-500/30" },
     { icon: IconBrandFacebook, href: "#", label: "Facebook", color: "text-blue-600 hover:bg-blue-500/20 hover:text-blue-400 hover:border-blue-500/30" },
@@ -79,7 +79,7 @@ export default function Footer2() {
                                 height={90}
                                 width={140}
                                 src="/logo.jpeg"
-                                alt="LearningHub24"
+                                alt="myhub24"
                                 className="rounded-xl object-contain"
                             />
                         </Link>
@@ -182,21 +182,21 @@ export default function Footer2() {
                                 <IconMail size={18} className="text-orange-400 shrink-0 mt-1" />
                                 <div>
                                     <p className="font-semibold text-white">Email Us</p>
-                                    <p>Info@Learninghub24.Com</p>
+                                    <p>Info@myhub24.Com</p>
                                 </div>
                             </li>
                             <li className="flex gap-3 items-start">
                                 <IconPhone size={18} className="text-orange-400 shrink-0 mt-1" />
                                 <div>
                                     <p className="font-semibold text-white">Call Us (Support)</p>
-                                    <p>(+91) 9310499843</p>
+                                    <p>(+91) 7011551863</p>
                                 </div>
                             </li>
                             <li className="flex gap-3 items-start">
                                 <IconBrandWhatsapp size={18} className="text-orange-400 shrink-0 mt-1" />
                                 <div>
                                     <p className="font-semibold text-white">WhatsApp</p>
-                                    <p>+91 8178312085</p>
+                                    <p>+91 7011551863</p>
                                 </div>
                             </li>
                             <li className="flex gap-3 items-start">
@@ -228,7 +228,7 @@ export default function Footer2() {
                             ))}
                         </div>
                         <p className="text-sm text-white/90">
-                            © {new Date().getFullYear()} LearningHub24. All rights reserved.
+                            © {new Date().getFullYear()} myhub24. All rights reserved.
                         </p>
                     </div>
                 </div>

@@ -67,7 +67,7 @@ export default function VideoSpotlight() {
                                 Video Spotlight
                             </Badge>
                             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                                See <span className="text-primary">LearningHub24</span> in Action
+                                See <span className="text-primary">myhub24</span> in Action
                             </h2>
                         </div>
 

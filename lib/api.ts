@@ -1,5 +1,5 @@
 /**
- * Typed API client for LearningHub24.
+ * Typed API client for myhub24.
  *
  * Every request automatically attaches the Firebase ID token as a Bearer token.
  * All responses follow the backend convention:
@@ -65,13 +65,13 @@ async function request<T = unknown>(
 
   if (!res.ok) {
     let errorMessage = json.message ?? 'Something went wrong';
-    
+
     // If backend provided detailed validation errors, surface them
     if (json.errors && Array.isArray(json.errors) && json.errors.length > 0) {
       // e.g. "Description must be at least 10 characters, Price is required"
       errorMessage = json.errors.map((e: any) => e.message).join(', ');
     }
-    
+
     // Surface the backend error message
     throw new ApiError(errorMessage, res.status, json);
   }

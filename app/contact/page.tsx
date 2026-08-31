@@ -2,8 +2,8 @@ import { IconBrandWhatsapp, IconMail, IconMapPin, IconPhone } from "@tabler/icon
 import Link from "next/link";
 
 export default function ContactUs() {
-  const whatsappNumber = "918178312085";
-  const emailAddress = "Info@Learninghub24.com";
+  const whatsappNumber = "917011551863";
+  const emailAddress = "Info@myhub24.com";
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center py-16 px-4 sm:px-6 lg:px-8">

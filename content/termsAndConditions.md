@@ -2,13 +2,13 @@ Terms & Conditions
 
 Introduction
 
-Welcome to Learninghub24. By accessing or using our website and services, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use our platform.
+Welcome to myhub24. By accessing or using our website and services, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use our platform.
 
 ---
 
 Nature of Service
 
-Learninghub24 is an online platform that connects students with tutors. We provide a marketplace for educational services including tutor registration and student lead generation.
+myhub24 is an online platform that connects students with tutors. We provide a marketplace for educational services including tutor registration and student lead generation.
 
 We do not guarantee:
 
@@ -23,7 +23,7 @@ User Eligibility
 
 - Users must be at least 18 years old
 - Users must provide accurate and complete information
-- Learninghub24 reserves the right to suspend accounts with false or misleading details
+- myhub24 reserves the right to suspend accounts with false or misleading details
 
 ---
 
@@ -37,7 +37,7 @@ Registration & Account
 
 Payments & Fees
 
-- All payments made on Learninghub24 are final and non-refundable, except as stated in our Refund Policy
+- All payments made on myhub24 are final and non-refundable, except as stated in our Refund Policy
 - Fees may vary depending on services (registration, premium listing, etc.)
 - Payments are processed through secure third-party gateways
 
@@ -45,7 +45,7 @@ Payments & Fees
 
 Service Disclaimer
 
-Learninghub24 acts only as a facilitator between students and tutors.
+myhub24 acts only as a facilitator between students and tutors.
 
 We are not responsible for:
 
@@ -70,13 +70,13 @@ Violation may lead to account termination without notice.
 
 Intellectual Property
 
-All content on Learninghub24 (logo, design, text, graphics) is the property of Learninghub24 and may not be copied or reused without permission.
+All content on myhub24 (logo, design, text, graphics) is the property of myhub24 and may not be copied or reused without permission.
 
 ---
 
 Limitation of Liability
 
-Learninghub24 shall not be held liable for:
+myhub24 shall not be held liable for:
 
 - Loss of income or opportunity
 - Indirect or consequential damages
@@ -108,7 +108,7 @@ Use of our platform is also governed by our Privacy Policy, which explains how w
 
 Changes to Terms
 
-Learninghub24 may update these Terms at any time. Continued use of the platform means you accept the updated Terms.
+myhub24 may update these Terms at any time. Continued use of the platform means you accept the updated Terms.
 
 ---
 
@@ -122,8 +122,8 @@ Contact Information
 
 For any queries regarding these Terms, contact us at:
 
-📧 Email: info@learninghub24.com
-support@learninghub24.com
+📧 Email: info@myhub24.com
+support@myhub24.com
 
 📞 Phone: [9310499843]
 

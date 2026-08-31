@@ -40,7 +40,7 @@ export default function TermsAndConditions() {
             title: "1. Introduction",
             content: (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                    Welcome to Learninghub24. By accessing or using our website and services, you agree to be bound by these Terms &amp; Conditions. If you do not agree, please do not use our platform.
+                    Welcome to myhub24. By accessing or using our website and services, you agree to be bound by these Terms &amp; Conditions. If you do not agree, please do not use our platform.
                 </p>
             ),
         },
@@ -51,7 +51,7 @@ export default function TermsAndConditions() {
             content: (
                 <div className="space-y-3 text-sm text-muted-foreground">
                     <p>
-                        Learninghub24 is an online platform that connects students with tutors. We provide a marketplace for educational services including tutor registration and student lead generation.
+                        myhub24 is an online platform that connects students with tutors. We provide a marketplace for educational services including tutor registration and student lead generation.
                     </p>
                     <div className="bg-muted/60 p-4 rounded-lg space-y-2 border border-border/50">
                         <p className="font-semibold text-foreground text-xs uppercase tracking-wide">
@@ -75,7 +75,7 @@ export default function TermsAndConditions() {
                 <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
                     <li>Users must be at least 18 years old.</li>
                     <li>Users must provide accurate and complete information.</li>
-                    <li>Learninghub24 reserves the right to suspend accounts with false or misleading details.</li>
+                    <li>myhub24 reserves the right to suspend accounts with false or misleading details.</li>
                 </ul>
             ),
         },
@@ -98,7 +98,7 @@ export default function TermsAndConditions() {
             content: (
                 <div className="space-y-3 text-sm text-muted-foreground">
                     <div className="bg-amber-500/10 border-l-4 border-amber-500 p-3 rounded text-foreground font-medium">
-                        All payments made on Learninghub24 are final and non-refundable, except as stated in our Refund Policy.
+                        All payments made on myhub24 are final and non-refundable, except as stated in our Refund Policy.
                     </div>
                     <ul className="list-disc list-inside space-y-1">
                         <li>Fees may vary depending on services (registration, premium listing, etc.).</li>
@@ -114,7 +114,7 @@ export default function TermsAndConditions() {
             content: (
                 <div className="space-y-3 text-sm text-muted-foreground">
                     <p>
-                        Learninghub24 acts only as a facilitator between students and tutors.
+                        myhub24 acts only as a facilitator between students and tutors.
                     </p>
                     <div className="bg-muted/60 p-4 rounded-lg space-y-2 border border-border/50">
                         <p className="font-semibold text-foreground text-xs uppercase tracking-wide">
@@ -154,7 +154,7 @@ export default function TermsAndConditions() {
             title: "8. Intellectual Property",
             content: (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                    All content on Learninghub24 (logo, design, text, graphics) is the property of Learninghub24 and may not be copied or reused without permission.
+                    All content on myhub24 (logo, design, text, graphics) is the property of myhub24 and may not be copied or reused without permission.
                 </p>
             ),
         },
@@ -164,7 +164,7 @@ export default function TermsAndConditions() {
             title: "9. Limitation of Liability",
             content: (
                 <div className="space-y-2 text-sm text-muted-foreground">
-                    <p>Learninghub24 shall not be held liable for:</p>
+                    <p>myhub24 shall not be held liable for:</p>
                     <ul className="list-disc list-inside space-y-1">
                         <li>Loss of income or opportunity</li>
                         <li>Indirect or consequential damages</li>
@@ -214,7 +214,7 @@ export default function TermsAndConditions() {
             title: "13. Changes to Terms",
             content: (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                    Learninghub24 may update these Terms at any time. Continued use of the platform means you accept the updated Terms.
+                    myhub24 may update these Terms at any time. Continued use of the platform means you accept the updated Terms.
                 </p>
             ),
         },
@@ -246,14 +246,14 @@ export default function TermsAndConditions() {
                         Terms &amp; Conditions
                     </h1>
                     <div className="flex items-center justify-center gap-2">
-                        <Badge variant="outline">Learninghub24</Badge>
+                        <Badge variant="outline">myhub24</Badge>
                         <span className="text-muted-foreground text-xs">•</span>
                         <span className="text-xs text-muted-foreground">
                             Last Updated: August 2026
                         </span>
                     </div>
                     <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-                        Please read these terms and conditions carefully before using the Learninghub24 website and services.
+                        Please read these terms and conditions carefully before using the myhub24 website and services.
                     </p>
                 </div>
 
@@ -312,8 +312,8 @@ export default function TermsAndConditions() {
                                 </div>
                                 <div className="text-xs text-muted-foreground space-y-1">
                                     <p>
-                                        <a href="mailto:info@learninghub24.com" className="hover:underline text-foreground">
-                                            info@learninghub24.com
+                                        <a href="mailto:info@myhub24.com" className="hover:underline text-foreground">
+                                            info@myhub24.com
                                         </a>
                                     </p>
                                 </div>

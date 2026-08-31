@@ -1,6 +1,6 @@
 India’s Trusted Home Tuition & Online Learning Platform
 
-LearningHub24 is a modern education platform that connects students and parents with qualified, experienced, and verified tutors across India. We make personalized education simple, accessible, and convenient through carefully matched home tuition and online learning solutions.
+myhub24 is a modern education platform that connects students and parents with qualified, experienced, and verified tutors across India. We make personalized education simple, accessible, and convenient through carefully matched home tuition and online learning solutions.
 From foundational learning to senior secondary education, our goal is to help every student learn better, perform stronger, and grow with confidence.
 
 
@@ -33,10 +33,10 @@ Choose learning arrangements that fit your family's schedule, including home tui
 
 
 
-Why Choose LearningHub24?
+Why Choose myhub24?
 
 Personalized Education. Better Learning. Stronger Results.
-Finding the right tutor shouldn't be complicated. LearningHub24 brings students, parents, and educators together on one convenient platform, making it easier to find tuition support based on class, subject, location, learning preference, and academic requirements.
+Finding the right tutor shouldn't be complicated. myhub24 brings students, parents, and educators together on one convenient platform, making it easier to find tuition support based on class, subject, location, learning preference, and academic requirements.
 We believe effective education is not just about completing a syllabus — it's about understanding concepts, building confidence, and creating a strong foundation for the future.
 
 
@@ -60,7 +60,7 @@ What Makes Us Different?
 
 Complete Learning Solutions Under One Platform
 
-Whether your child needs help with school academics, exam preparation, concept clarity, homework support, or regular subject-wise tuition, LearningHub24 helps you explore suitable learning options.
+Whether your child needs help with school academics, exam preparation, concept clarity, homework support, or regular subject-wise tuition, myhub24 helps you explore suitable learning options.
 Our platform supports personalized learning across different academic levels and subjects, giving students access to the right guidance at the right stage of their education.
 
 
@@ -85,5 +85,5 @@ Class 1st – Class 12th
 
 CBSE | ICSE | State Boards | International Curriculum
 Learn Better. Grow Confidently. Achieve More.
-At LearningHub24, we're building a smarter and more accessible way for students to find the academic support they need.
+At myhub24, we're building a smarter and more accessible way for students to find the academic support they need.
 The right guidance can make a difference. Let’s find the right learning solution for your child.

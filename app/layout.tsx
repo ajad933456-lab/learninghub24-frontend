@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import StickyWhatsapp from "@/components/StickyWhatsapp";
 import { AuthProvider } from "@/contexts/AuthContext";
-import Footer2 from "@/components/Footer2";
+import Footer from "@/components/Footer";
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LearningHub24 – Upgrade Your Skills. Build Your Dream Career.",
+  title: "myhub24 – Upgrade Your Skills. Build Your Dream Career.",
   description:
     "Join 50,000+ students learning from top educators across India. Explore courses in School subjects, IT, Competitive Exams, and Spoken English.",
 };
@@ -40,7 +40,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <StickyWhatsapp />
-          <Footer2 />
+          <Footer />
         </AuthProvider>
       </body>
     </html>

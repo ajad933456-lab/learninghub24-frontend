@@ -63,7 +63,7 @@ export default function RegisterPage() {
             Create your account
           </h1>
           <p className="text-sm text-muted-foreground">
-            Join LearningHub24 and start your journey
+            Join myhub24 and start your journey
           </p>
         </div>
 

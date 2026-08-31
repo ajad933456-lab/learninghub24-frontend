@@ -12,11 +12,11 @@ export default function CookiePolicy() {
 
                 <p className="leading-8 mb-4">
                     This Cookie Policy ("Policy") describes what cookies are and
-                    how they are used by the www.learninghub24.com website
+                    how they are used by the www.myhub24.com website
                     ("Website" or "Service") and any of its related products and
                     services (collectively, the "Services"). This Policy is a
                     legally binding agreement between you ("User", "you" or
-                    "your") and LearningHub24 ("Operator", "we", "us" or
+                    "your") and myhub24 ("Operator", "we", "us" or
                     "our").
                 </p>
 
@@ -199,7 +199,7 @@ export default function CookiePolicy() {
 
                 <div className="space-y-2 leading-8">
                     <p>
-                        <strong>Email Address:</strong> info@learninghub24.com
+                        <strong>Email Address:</strong> info@myhub24.com
                     </p>
                     <p>
                         <strong>Office Hours:</strong>
@@ -208,7 +208,7 @@ export default function CookiePolicy() {
                         public holidays)
                     </p>
                     <p>
-                        <strong>Website:</strong> www.learninghub24.com
+                        <strong>Website:</strong> www.myhub24.com
                     </p>
                     <p>
                         <strong>Last Updated:</strong> June 14, 2026

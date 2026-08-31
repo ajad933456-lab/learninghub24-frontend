@@ -35,9 +35,6 @@ export default function Home() {
         <TopTutors />
       </div>
 
-      {/* ── TOP LOCATIONS ────────────────────────────────--───────────────── */}
-      <TopLocations />
-
       {/* ── Tuition Overview Section ──────────────────────────────────────── */}
       <TuitionOverviewSection />
 
@@ -49,9 +46,6 @@ export default function Home() {
 
       {/* ── HOW IT WORKS ──────────────────────────────────────────────────── */}
       <HowItWorks />
-
-      {/* ── Video Spotlight ───────────────────────────────────────────────── */}
-      <VideoSpotlight />
 
       {/* ── TESTIMONIALS ──────────────────────────────────────────────────── */}
       <Testimonials />

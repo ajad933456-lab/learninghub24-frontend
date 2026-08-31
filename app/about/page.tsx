@@ -8,11 +8,11 @@ export default function AboutUsPage() {
             </h1>
 
             <p className="mb-4 leading-8 font-medium">
-                Welcome to Learninghub24
+                Welcome to myhub24
             </p>
 
             <p className="mb-8 leading-8">
-                Learninghub24 is an innovative online platform designed to connect students with qualified tutors across various subjects and classes. Our mission is to make quality education accessible, affordable, and convenient for everyone.
+                myhub24 is an innovative online platform designed to connect students with qualified tutors across various subjects and classes. Our mission is to make quality education accessible, affordable, and convenient for everyone.
             </p>
 
             <hr className="my-8 border-border/60" />
@@ -35,7 +35,7 @@ export default function AboutUsPage() {
                 </h2>
 
                 <p className="leading-8 mb-4">
-                    Learninghub24 acts as a facilitator platform that helps:
+                    myhub24 acts as a facilitator platform that helps:
                 </p>
 
                 <ul className="list-disc pl-6 space-y-2 mb-4">
@@ -68,7 +68,7 @@ export default function AboutUsPage() {
 
             <section className="mb-8">
                 <h2 className="text-2xl font-semibold mb-4 flex items-center gap-2">
-                    💡 Why Choose Learninghub24
+                    💡 Why Choose myhub24
                 </h2>
 
                 <ul className="space-y-2">
@@ -88,7 +88,7 @@ export default function AboutUsPage() {
                 </h2>
 
                 <p className="leading-8 mb-4">
-                    Learninghub24 is a platform that facilitates connections between tutors and students.
+                    myhub24 is a platform that facilitates connections between tutors and students.
                 </p>
 
                 <p className="leading-8 mb-4">
@@ -128,7 +128,7 @@ export default function AboutUsPage() {
 
                 <div className="space-y-2 leading-8">
                     <p>
-                        <strong>Email:</strong> info@learninghub24.com, support@learninghub24.com
+                        <strong>Email:</strong> info@myhub24.com, support@myhub24.com
                     </p>
                     <p>
                         <strong>Phone:</strong> (+91 9310499843)
