@@ -10,16 +10,6 @@ import {
   type PublicPaymentFields,
 } from '@/lib/publicPayment';
 
-/** Options for {@link usePublicPayment}. */
-export interface UsePublicPaymentOptions {
-  /**
-   * Whether the backend should add 18% GST on top of the entered amount.
-   * Defaults to true (header modal). The /pay-now page passes false so the
-   * payer is charged exactly what they typed.
-   */
-  includeGst?: boolean;
-}
-
 /** Details of a completed payment, shown on the success screen. */
 export interface PublicPaymentReceipt {
   /** Amount actually charged, in rupees. */
@@ -39,16 +29,15 @@ interface RazorpaySuccessResponse {
  * Form state and checkout flow for a public (guest) Razorpay payment.
  *
  * Validates the form, creates an order, opens Razorpay checkout and verifies
- * the result with the backend. Shared by the header modal and the /pay-now
- * page so both behave identically apart from the GST setting.
+ * the result with the backend. Used by the /pay-now page. Orders are always
+ * created with no GST, so the payer is charged exactly the amount they type.
  *
- * @param options - See {@link UsePublicPaymentOptions}
  * @returns Form values and setters, flow state, `handleSubmit` and `reset`.
  *
  * Side effects: injects the Razorpay script on first submit and opens the
  * Razorpay checkout overlay.
  */
-export function usePublicPayment({ includeGst = true }: UsePublicPaymentOptions = {}) {
+export function usePublicPayment() {
   const [step, setStep] = useState<'form' | 'success'>('form');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -93,8 +82,8 @@ export function usePublicPayment({ includeGst = true }: UsePublicPaymentOptions 
       const data = await publicCreateOrder({
         amount: parsedAmount,
         ...payer,
-        // Only send the flag when opting out, so the modal's request is unchanged.
-        ...(includeGst ? {} : { includeGst: false }),
+        // The backend adds 18% GST unless told not to; this page never charges GST.
+        includeGst: false,
       });
 
       const { order } = data.data ?? data;

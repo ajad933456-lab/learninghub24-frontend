@@ -1,9 +1,8 @@
 /**
  * Shared client helpers for the public (guest) Razorpay payment flow.
  *
- * Used by the header "Pay Now" modal (`components/PublicPaymentModal.tsx`)
- * and the shareable `/pay-now` page, so both talk to the backend's
- * `/api/public/payments/*` endpoints in exactly the same way.
+ * Used by the shareable `/pay-now` page (via `hooks/usePublicPayment.ts`) to
+ * talk to the backend's `/api/public/payments/*` endpoints.
  */
 
 declare global {

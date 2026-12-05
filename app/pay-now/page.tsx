@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 /**
  * Public, shareable payment page (`/pay-now`).
  *
- * Works like the header "Pay Now" modal but has its own URL that can be sent
- * to clients, and charges exactly the entered amount (no GST). No login needed.
+ * Opened from the header "Pay Now" button, and its URL can be sent straight to
+ * clients. Charges exactly the entered amount (no GST). No login needed.
  */
 export default function PayNowPage() {
   return (

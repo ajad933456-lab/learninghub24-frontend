@@ -14,7 +14,7 @@ export function PaymentDetailsModal({ payment, open, onOpenChange }: PaymentDeta
   const teacher = payment.teacher as User | undefined;
   const plan = payment.plan as Plan | undefined;
   const isCustom = payment.paymentType === 'custom';
-  // Guest = paid without an account, via the header Pay Now modal or the /pay-now page
+  // Guest = paid without an account, via the /pay-now page (or the former header modal)
   const isGuest = payment.paymentType === 'guest';
   const payer = isCustom || isGuest ? payment.customDetails : undefined;
   // The stored amount already includes any GST; split it rather than adding GST on top.
