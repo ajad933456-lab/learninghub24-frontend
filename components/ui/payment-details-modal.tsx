@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { Payment, User, Plan } from '@/lib/types';
-import { gstAmount, formatINR } from '@/lib/utils';
+import { formatINR, getPayerPhone, getPaymentBreakdown } from '@/lib/utils';
 
 interface PaymentDetailsModalProps {
   payment: Payment | null;
@@ -14,6 +14,12 @@ export function PaymentDetailsModal({ payment, open, onOpenChange }: PaymentDeta
   const teacher = payment.teacher as User | undefined;
   const plan = payment.plan as Plan | undefined;
   const isCustom = payment.paymentType === 'custom';
+  // Guest = paid without an account, via the /pay-now page (or the former header modal)
+  const isGuest = payment.paymentType === 'guest';
+  const payer = isCustom || isGuest ? payment.customDetails : undefined;
+  // The stored amount already includes any GST; split it rather than adding GST on top.
+  const breakdown = getPaymentBreakdown(payment);
+  const gstRate = breakdown.gst > 0 && breakdown.base > 0 ? Math.round((breakdown.gst / breakdown.base) * 100) : null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -36,14 +42,18 @@ export function PaymentDetailsModal({ payment, open, onOpenChange }: PaymentDeta
             <span className="text-muted-foreground">Status</span>
             <span className="font-medium text-right capitalize text-foreground">{payment.status}</span>
 
-            <span className="text-muted-foreground">Amount</span>
-            <span className="font-medium text-right text-foreground">{formatINR(payment.amount)} {payment.currency}</span>
+            <span className="text-muted-foreground">Base Amount</span>
+            <span className="font-medium text-right text-foreground">{formatINR(breakdown.base)}</span>
 
-            <span className="text-muted-foreground">GST (18%)</span>
-            <span className="font-medium text-right text-amber-600">+{formatINR(gstAmount(payment.amount))}</span>
+            <span className="text-muted-foreground">GST{gstRate ? ` (${gstRate}%)` : ''}</span>
+            {breakdown.gst > 0 ? (
+              <span className="font-medium text-right text-amber-600">+{formatINR(breakdown.gst)}</span>
+            ) : (
+              <span className="font-medium text-right text-foreground">Not charged</span>
+            )}
 
-            <span className="text-muted-foreground">Total (incl. GST)</span>
-            <span className="font-medium text-right text-foreground">{formatINR(payment.amount + gstAmount(payment.amount))}</span>
+            <span className="text-muted-foreground">Total{breakdown.gst > 0 ? ' (incl. GST)' : ''}</span>
+            <span className="font-semibold text-right text-foreground">{formatINR(breakdown.total)} {payment.currency}</span>
 
             <span className="text-muted-foreground">Created At</span>
             <span className="font-medium text-right text-foreground">
@@ -78,15 +88,17 @@ export function PaymentDetailsModal({ payment, open, onOpenChange }: PaymentDeta
             </div>
           )}
 
-          {isCustom && payment.customDetails && (
+          {payer && (
             <div className="grid grid-cols-2 gap-y-2 gap-x-4 pb-4">
-              <span className="font-semibold col-span-2 text-foreground mb-1">Custom Payment Details</span>
+              <span className="font-semibold col-span-2 text-foreground mb-1">
+                {isGuest ? 'Payer Details' : 'Custom Payment Details'}
+              </span>
               <span className="text-muted-foreground">Name</span>
-              <span className="font-medium text-right text-foreground">{payment.customDetails.fullName}</span>
+              <span className="font-medium text-right text-foreground">{payer.fullName || '—'}</span>
               <span className="text-muted-foreground">Email</span>
-              <span className="font-medium text-right truncate text-foreground" title={payment.customDetails.email}>{payment.customDetails.email}</span>
+              <span className="font-medium text-right truncate text-foreground" title={payer.email}>{payer.email || '—'}</span>
               <span className="text-muted-foreground">Phone</span>
-              <span className="font-medium text-right text-foreground">{payment.customDetails.number}</span>
+              <span className="font-medium text-right text-foreground">{getPayerPhone(payment) || '—'}</span>
             </div>
           )}
 

@@ -1,7 +1,7 @@
 # LearningHub24 — Backend System Design & Integration Guide
 
 > **Purpose:** This document describes the complete backend architecture, data models, API surface, business logic, and the three new features to be implemented. It is written to be handed to an AI (or a developer) to implement the missing parts and integrate the backend with the frontend.
-
+#
 ---
 
 ## Table of Contents

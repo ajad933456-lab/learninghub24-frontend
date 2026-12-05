@@ -39,3 +39,52 @@ export function gstAmount(baseInPaise: number): number {
 export function formatINR(paise: number): string {
   return `₹${Math.round(paise / 100).toLocaleString('en-IN')}`;
 }
+
+/** Base / GST / total split of a stored payment, all in paise. */
+export interface PaymentBreakdown {
+  /** Amount before GST. */
+  base: number;
+  /** GST charged; 0 when none was charged. */
+  gst: number;
+  /** What the payer was actually charged (the stored `amount`). */
+  total: number;
+}
+
+/**
+ * Splits a stored payment into base, GST and total for display.
+ *
+ * Use this for payments that already happened. (To preview GST on a price
+ * before paying, use {@link gstAmount} instead.) The stored `amount` is always
+ * the full charge, GST included, so GST must never be added on top of it.
+ *
+ * - Records since GST was introduced (Aug 2026) store `baseAmount` and
+ *   `gstAmount`; those values are used as-is.
+ * - Older records have neither field and were charged no GST.
+ * - /pay-now page payments store `gstAmount: 0`.
+ *
+ * @param payment - Any object with the stored paise fields of a Payment
+ * @returns The breakdown in paise.
+ */
+export function getPaymentBreakdown(payment: {
+  amount: number;
+  baseAmount?: number;
+  gstAmount?: number;
+}): PaymentBreakdown {
+  const total = payment.amount;
+  const gst = typeof payment.gstAmount === 'number' ? payment.gstAmount : 0;
+  const base = typeof payment.baseAmount === 'number' ? payment.baseAmount : total - gst;
+  return { base, gst, total };
+}
+
+/**
+ * The phone number the payer typed in, if any.
+ *
+ * Guest payments (/pay-now page, and the former header modal) store it as `customDetails.phone`;
+ * teachers' custom payments store it as `customDetails.number`.
+ *
+ * @param payment - Any object with a Payment's optional `customDetails`
+ * @returns The phone number, or undefined when none was stored.
+ */
+export function getPayerPhone(payment: { customDetails?: { phone?: string; number?: string } }): string | undefined {
+  return payment.customDetails?.phone || payment.customDetails?.number || undefined;
+}

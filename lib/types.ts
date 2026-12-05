@@ -148,6 +148,11 @@ export interface Payment {
   razorpayOrderId: string;
   razorpayPaymentId?: string;
   razorpaySignature?: string;
+  /** Pre-GST amount in paise. Missing on records from before GST was introduced. */
+  baseAmount?: number;
+  /** GST charged in paise. 0 or missing means none was charged (e.g. /pay-now payments, old records). */
+  gstAmount?: number;
+  /** Total charged in paise, GST included. Use getPaymentBreakdown() to split it. */
   amount: number;
   currency: 'INR';
   status: PaymentStatus;
