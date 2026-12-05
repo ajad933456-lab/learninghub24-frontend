@@ -79,7 +79,7 @@ export function getPaymentBreakdown(payment: {
 /**
  * The phone number the payer typed in, if any.
  *
- * Guest payments (header modal, /pay-now page) store it as `customDetails.phone`;
+ * Guest payments (/pay-now page, and the former header modal) store it as `customDetails.phone`;
  * teachers' custom payments store it as `customDetails.number`.
  *
  * @param payment - Any object with a Payment's optional `customDetails`

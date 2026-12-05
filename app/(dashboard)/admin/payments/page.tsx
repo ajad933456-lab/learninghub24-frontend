@@ -70,7 +70,7 @@ export default function AdminPaymentsPage() {
                 payments.map((p) => {
                   const teacher = typeof p.teacher === 'object' ? p.teacher as User : null;
                   const plan = p.plan as Plan;
-                  // For guest payments (header modal and /pay-now page), fall back to customDetails for display
+                  // For guest payments (/pay-now page, and the former header modal), fall back to customDetails for display
                   const displayName = teacher?.fullName ?? p.customDetails?.fullName ?? '—';
                   const displayEmail = teacher?.email ?? p.customDetails?.email ?? '';
                   // Guests have no account, so their typed phone is the only way to reach them

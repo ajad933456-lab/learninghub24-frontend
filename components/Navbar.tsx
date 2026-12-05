@@ -23,7 +23,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { notificationApi } from '@/lib/api';
 import type { Notification } from '@/lib/types';
 import { legalLinks } from './Footer2';
-import PublicPaymentModal from './PublicPaymentModal';
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -33,12 +32,8 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '/contact' },
 ];
 
-/**
- * Items in the header "More" menu (desktop and mobile): the shareable payment
- * page, then the legal pages. Kept separate from `legalLinks` so the footer's
- * legal list does not gain a payment link.
- */
-const MORE_MENU_LINKS = [{ text: 'Pay Now', href: '/pay-now' }, ...legalLinks];
+/** The shareable payment page that the header "Pay Now" buttons open. */
+const PAY_NOW_PATH = '/pay-now';
 
 export default function Navbar() {
   const { user, signOut, loading } = useAuth();
@@ -46,7 +41,6 @@ export default function Navbar() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotifs, setShowNotifs] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [showPayModal, setShowPayModal] = useState(false);
 
   // Fetch notifications on mount if user is logged in
   useEffect(() => {
@@ -105,21 +99,21 @@ export default function Navbar() {
               More
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border w-40 text-white">
-              {MORE_MENU_LINKS.map((link) => (
+              {legalLinks.map((link) => (
                 <DropdownMenuItem key={link.text} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
                   {link.text}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <button
+          <Link
             id="nav-pay-now"
-            onClick={() => setShowPayModal(true)}
+            href={PAY_NOW_PATH}
             className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
           >
             <IconCreditCard size={15} />
             Pay Now
-          </button>
+          </Link>
         </nav>
 
         {/* Actions */}
@@ -289,7 +283,7 @@ export default function Navbar() {
                     More
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent className="w-48 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border text-white">
-                    {MORE_MENU_LINKS.map((link) => (
+                    {legalLinks.map((link) => (
                       <DropdownMenuItem key={link.text} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
                         {link.text}
                       </DropdownMenuItem>
@@ -298,7 +292,7 @@ export default function Navbar() {
                 </DropdownMenuSub>
                 <DropdownMenuItem
                   className="text-white focus:text-white focus:bg-white/10 cursor-pointer font-semibold"
-                  onClick={() => setShowPayModal(true)}
+                  render={<Link href={PAY_NOW_PATH} />}
                 >
                   <IconCreditCard size={14} className="mr-2" />
                   Pay Now
@@ -339,9 +333,6 @@ export default function Navbar() {
           </DropdownMenu>
         </div>
       </div>
-
-
-      <PublicPaymentModal open={showPayModal} onOpenChange={setShowPayModal} />
     </header>
   );
 }

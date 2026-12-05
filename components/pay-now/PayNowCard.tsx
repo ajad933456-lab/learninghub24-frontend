@@ -22,13 +22,11 @@ import { SecureCardIllustration } from './graphics';
 /**
  * The shareable "Make a Payment" card on `/pay-now`.
  *
- * Same flow as the header Pay Now modal, except GST is switched off: the
- * client is charged exactly the amount they enter.
+ * Collects the payer's details and opens Razorpay checkout. No GST is added:
+ * the client is charged exactly the amount they enter.
  */
 export default function PayNowCard() {
-  const { step, loading, error, fields, setField, receipt, handleSubmit, reset } = usePublicPayment({
-    includeGst: false,
-  });
+  const { step, loading, error, fields, setField, receipt, handleSubmit, reset } = usePublicPayment();
 
   return (
     <section
