@@ -9,8 +9,8 @@ export default function RefundAndCancellationPage() {
 
             <p className="mb-8 leading-8">
                 This Refund &amp; Cancellation Policy ("Policy") applies to
-                www.myhub24.com ("Website") and all services provided by
-                myhub24.
+                www.learninghub24.com ("Website") and all services provided by
+                LearningHub24.
             </p>
 
             <section className="mb-8">
@@ -19,9 +19,9 @@ export default function RefundAndCancellationPage() {
                 </h2>
 
                 <p className="leading-8">
-                    myhub24 is an online educational marketplace that
+                    LearningHub24 is an online educational marketplace that
                     connects students with independent teachers and tutors.
-                    myhub24 does not directly provide tuition services
+                    LearningHub24 does not directly provide tuition services
                     unless expressly stated.
                 </p>
             </section>
@@ -32,7 +32,7 @@ export default function RefundAndCancellationPage() {
                 </h2>
 
                 <p className="leading-8">
-                    myhub24 charges membership/subscription fees only from
+                    LearningHub24 charges membership/subscription fees only from
                     teachers for access to platform services, student enquiries,
                     and other benefits available under the selected membership
                     plan.
@@ -59,10 +59,10 @@ export default function RefundAndCancellationPage() {
                     <li>
                         Payment was successful but the membership could not be
                         activated due to a verified technical issue caused by
-                        myhub24.
+                        LearningHub24.
                     </li>
                     <li>
-                        Any other case specifically approved by myhub24 at
+                        Any other case specifically approved by LearningHub24 at
                         its sole discretion.
                     </li>
                 </ul>
@@ -75,7 +75,7 @@ export default function RefundAndCancellationPage() {
 
                 <p className="leading-8 mb-4">
                     If a membership plan includes a replacement student benefit,
-                    v will make reasonable efforts to provide a
+                    LearningHub24 will make reasonable efforts to provide a
                     replacement student in accordance with the terms of that
                     plan.
                 </p>
@@ -93,7 +93,7 @@ export default function RefundAndCancellationPage() {
                 </h2>
 
                 <p className="leading-8 mb-4">
-                    myhub24 does not guarantee:
+                    LearningHub24 does not guarantee:
                 </p>
 
                 <ul className="list-disc pl-6 space-y-2 mb-4">
@@ -141,7 +141,7 @@ export default function RefundAndCancellationPage() {
                 </h2>
 
                 <p className="leading-8">
-                    myhub24 reserves the right to modify this Policy at
+                    LearningHub24 reserves the right to modify this Policy at
                     any time. Any changes become effective immediately upon
                     publication on the Website.
                 </p>
@@ -159,13 +159,13 @@ export default function RefundAndCancellationPage() {
 
                 <div className="space-y-2 leading-8">
                     <p>
-                        <strong>myhub24</strong>
+                        <strong>LearningHub24</strong>
                     </p>
                     <p>
-                        <strong>Website:</strong> www.myhub24.com
+                        <strong>Website:</strong> www.learninghub24.com
                     </p>
                     <p>
-                        <strong>Email:</strong> info@myhub24.com
+                        <strong>Email:</strong> info@learninghub24.com
                     </p>
                     <p>
                         <strong>Phone:</strong> +91 9310499843

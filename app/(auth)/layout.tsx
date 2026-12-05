@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'myhubHub24 — Sign In',
+  title: 'LearningHub24 — Sign In',
 };
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {

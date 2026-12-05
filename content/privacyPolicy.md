@@ -2,9 +2,9 @@ Privacy Policy
 
 Last Updated: August 9, 2026
 
-Welcome to myhub24. We respect your privacy and are committed to protecting the personal information you share with us.
+Welcome to LEARNINGHUB24. We respect your privacy and are committed to protecting the personal information you share with us.
 
-This Privacy Policy explains how myhub24 collects, uses, stores, and protects your information when you visit or use our website and services.
+This Privacy Policy explains how LEARNINGHUB24 collects, uses, stores, and protects your information when you visit or use our website and services.
 
 1. Information We Collect
 
@@ -38,15 +38,15 @@ We may use the information collected to:
 
 3. Sharing of Information
 
-myhub24 may share relevant information with students, parents, tutors, service providers, payment processors, or other parties where necessary to provide the requested services.
+LEARNINGHUB24 may share relevant information with students, parents, tutors, service providers, payment processors, or other parties where necessary to provide the requested services.
 
 We do not sell or rent users' personal information to third parties for their independent marketing purposes.
 
-Information may also be disclosed where required by law, legal proceedings, government authorities, or to protect the rights, safety, and security of myhub24 and its users.
+Information may also be disclosed where required by law, legal proceedings, government authorities, or to protect the rights, safety, and security of LEARNINGHUB24 and its users.
 
 4. Payment Information
 
-Payments may be processed through third-party payment gateways. myhub24 does not intend to store complete card, UPI, banking, or other sensitive payment credentials on its own servers.
+Payments may be processed through third-party payment gateways. LEARNINGHUB24 does not intend to store complete card, UPI, banking, or other sensitive payment credentials on its own servers.
 
 Payment information is handled according to the applicable policies and security practices of the relevant payment service provider.
 
@@ -100,19 +100,19 @@ To make a privacy-related request, please contact us using the contact details p
 
 11. External Links
 
-Our website may contain links to third-party websites or services. myhub24 is not responsible for the privacy practices, content, or security of third-party websites.
+Our website may contain links to third-party websites or services. LEARNINGHUB24 is not responsible for the privacy practices, content, or security of third-party websites.
 
 We recommend reviewing their respective privacy policies before providing personal information.
 
 12. Changes to This Privacy Policy
 
-LEARNINmyhub24GHUB24 may update this Privacy Policy from time to time to reflect changes in our services, technology, or applicable legal requirements.
+LEARNINGHUB24 may update this Privacy Policy from time to time to reflect changes in our services, technology, or applicable legal requirements.
 
 Any updated version will be published on this page with the revised "Last Updated" date.
 
 13. Contact Us
 
-If you have any questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact myhub24 through the contact details available on our website.
+If you have any questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact LEARNINGHUB24 through the contact details available on our website.
 
-myhub24
-Website: myhub24.com
+LEARNINGHUB24
+Website: LEARNINGHUB24.com

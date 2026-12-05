@@ -73,7 +73,7 @@ export const subjects: Subject[] = [
         image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&q=80",
         tutors: "410+",
         description:
-            "myhub24 offers home tutoring opportunities in accountancy — register and start guiding students nearby.",
+            "LearningHub24 offers home tutoring opportunities in accountancy — register and start guiding students nearby.",
     },
     {
         name: "Business Studies",
@@ -91,7 +91,7 @@ export const subjects: Subject[] = [
         image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500&q=80",
         tutors: "390+",
         description:
-            "myhub24 provides home tutoring jobs for economics. Become a registered tutor and start teaching today.",
+            "LearningHub24 provides home tutoring jobs for economics. Become a registered tutor and start teaching today.",
     },
     {
         name: "History",

@@ -80,13 +80,13 @@ export default function PrivacyPolicy() {
             content: (
                 <div className="space-y-3 text-sm text-muted-foreground">
                     <p>
-                        myhub24 may share relevant information with students, parents, tutors, service providers, payment processors, or other parties where necessary to provide the requested services.
+                        LEARNINGHUB24 may share relevant information with students, parents, tutors, service providers, payment processors, or other parties where necessary to provide the requested services.
                     </p>
                     <div className="bg-amber-500/10 border-l-4 border-amber-500 p-3 rounded text-foreground font-medium">
                         We do not sell or rent users&apos; personal information to third parties for their independent marketing purposes.
                     </div>
                     <p>
-                        Information may also be disclosed where required by law, legal proceedings, government authorities, or to protect the rights, safety, and security of myhub24 and its users.
+                        Information may also be disclosed where required by law, legal proceedings, government authorities, or to protect the rights, safety, and security of LEARNINGHUB24 and its users.
                     </p>
                 </div>
             ),
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
             title: "4. Payment Information",
             content: (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                    Payments may be processed through third-party payment gateways. myhub24 does not intend to store complete card, UPI, banking, or other sensitive payment credentials on its own servers. Payment information is handled according to the applicable policies and security practices of the relevant payment service provider.
+                    Payments may be processed through third-party payment gateways. LEARNINGHUB24 does not intend to store complete card, UPI, banking, or other sensitive payment credentials on its own servers. Payment information is handled according to the applicable policies and security practices of the relevant payment service provider.
                 </p>
             ),
         },
@@ -183,7 +183,7 @@ export default function PrivacyPolicy() {
             title: "11. External Links",
             content: (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                    Our website may contain links to third-party websites or services. myhub24 is not responsible for the privacy practices, content, or security of third-party websites. We recommend reviewing their respective privacy policies before providing personal information.
+                    Our website may contain links to third-party websites or services. LEARNINGHUB24 is not responsible for the privacy practices, content, or security of third-party websites. We recommend reviewing their respective privacy policies before providing personal information.
                 </p>
             ),
         },
@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
             title: "12. Changes to This Privacy Policy",
             content: (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                    myhub24 may update this Privacy Policy from time to time to reflect changes in our services, technology, or applicable legal requirements. Any updated version will be published on this page with the revised &quot;Last Updated&quot; date.
+                    LEARNINGHUB24 may update this Privacy Policy from time to time to reflect changes in our services, technology, or applicable legal requirements. Any updated version will be published on this page with the revised &quot;Last Updated&quot; date.
                 </p>
             ),
         },
@@ -215,14 +215,14 @@ export default function PrivacyPolicy() {
                         Privacy Policy
                     </h1>
                     <div className="flex items-center justify-center gap-2">
-                        <Badge variant="outline">myhub24</Badge>
+                        <Badge variant="outline">LEARNINGHUB24</Badge>
                         <span className="text-muted-foreground text-xs">•</span>
                         <span className="text-xs text-muted-foreground">
                             Last Updated: August 9, 2026
                         </span>
                     </div>
                     <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-                        Welcome to myhub24. We respect your privacy and are committed to protecting the personal information you share with us.
+                        Welcome to LEARNINGHUB24. We respect your privacy and are committed to protecting the personal information you share with us.
                     </p>
                 </div>
 
@@ -276,7 +276,7 @@ export default function PrivacyPolicy() {
                             </div>
                         </div>
                         <p className="text-sm text-muted-foreground leading-relaxed">
-                            If you have any questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact myhub24 through the contact details available on our website.
+                            If you have any questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact LEARNINGHUB24 through the contact details available on our website.
                         </p>
                     </CardContent>
                 </Card>

@@ -58,7 +58,7 @@ export default function TeacherPlansPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: order.currency,
-        name: 'myhub24',
+        name: 'LearningHub24',
         description: `${plan.name} Plan — ${plan.credits} Enquiries`,
         order_id: order.id,
         handler: async (response: {
@@ -131,7 +131,7 @@ export default function TeacherPlansPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: order.currency,
-        name: 'myhub24',
+        name: 'LearningHub24',
         description: `Custom Payment - ₹${amount}`,
         order_id: order.id,
         handler: async (response: {

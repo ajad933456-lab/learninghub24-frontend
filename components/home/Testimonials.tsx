@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 const testimonials = [
     {
         rating: 5,
-        text: "myhub24 helped me score 95% in my board exams. The tutors are amazing and always available to help!",
+        text: "LearningHub24 helped me score 95% in my board exams. The tutors are amazing and always available to help!",
         name: "Ananya P.",
         role: "Class 12th Student",
         initials: "AP",

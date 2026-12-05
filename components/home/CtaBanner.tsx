@@ -19,7 +19,7 @@ const highlights = [
 ];
 
 const socials = [
-    { icon: IconBrandYoutube, href: "https://www.youtube.com/@myhub24-e1w", label: "YouTube" },
+    { icon: IconBrandYoutube, href: "https://www.youtube.com/@learninghub24-e1w", label: "YouTube" },
     { icon: IconBrandInstagram, href: "#", label: "Instagram" },
     { icon: IconBrandFacebook, href: "#", label: "Facebook" },
     { icon: IconBrandLinkedin, href: "https://www.linkedin.com/in/learning-hub-6082543b8", label: "LinkedIn" },
@@ -75,7 +75,7 @@ export default function CtaBanner() {
                                 <IconArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                             <a
-                                href="https://api.whatsapp.com/send/?phone=917011551863&text&type=phone_number&app_absent=0"
+                                href="https://api.whatsapp.com/send/?phone=918178312085&text&type=phone_number&app_absent=0"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-start gap-2 text-sm text-slate-300 hover:text-white transition-colors"

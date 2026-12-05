@@ -10,10 +10,10 @@ export default function Disclaimer() {
             <p className="mb-8 leading-8">
                 This Disclaimer ("Disclaimer") sets forth the general
                 guidelines, disclosures, and terms of your use of the
-                www.myhub24.com website ("Website" or "Service") and any
+                www.learninghub24.com website ("Website" or "Service") and any
                 related products and services (collectively, the "Services").
                 This Disclaimer is a legally binding agreement between you
-                ("User", "you", or "your") and myhub24 ("Operator", "we",
+                ("User", "you", or "your") and LearningHub24 ("Operator", "we",
                 "us", or "our").
             </p>
 
@@ -35,7 +35,7 @@ export default function Disclaimer() {
                     Any views, opinions, educational materials, or content
                     published on the Website belong solely to the respective
                     authors, tutors, students, or users and do not necessarily
-                    represent the views of myhub24 unless expressly
+                    represent the views of LearningHub24 unless expressly
                     stated.
                 </p>
 
@@ -52,9 +52,9 @@ export default function Disclaimer() {
                 </h2>
 
                 <p className="leading-8 mb-4">
-                    myhub24 is an educational platform that connects
+                    LearningHub24 is an educational platform that connects
                     students with independent teachers and tutors. Unless
-                    expressly stated otherwise, myhub24 does not employ
+                    expressly stated otherwise, LearningHub24 does not employ
                     tutors as employees and is not responsible for the
                     independent actions, statements, qualifications, teaching
                     methods, or conduct of individual tutors.
@@ -75,7 +75,7 @@ export default function Disclaimer() {
                     You may not copy, reproduce, distribute, publish, modify,
                     transmit, display, or create derivative works from any
                     content available on the Website without prior written
-                    permission from myhub24 or the respective copyright
+                    permission from LearningHub24 or the respective copyright
                     owner.
                 </p>
 
@@ -98,7 +98,7 @@ export default function Disclaimer() {
 
                 <p className="leading-8 mb-4">
                     They reflect individual experiences and may not represent
-                    the experience of every user. myhub24 does not
+                    the experience of every user. LearningHub24 does not
                     guarantee that every user will achieve similar results.
                 </p>
 
@@ -116,7 +116,7 @@ export default function Disclaimer() {
                 <p className="leading-8 mb-4">
                     The educational content, study materials, blogs, course
                     descriptions, and other resources available on
-                    myhub24 are provided for general educational and
+                    LearningHub24 are provided for general educational and
                     informational purposes only.
                 </p>
 
@@ -127,7 +127,7 @@ export default function Disclaimer() {
                 </p>
 
                 <p className="leading-8">
-                    myhub24 does not guarantee any specific academic
+                    LearningHub24 does not guarantee any specific academic
                     performance, examination results, admissions, employment
                     opportunities, placements, certifications, or other
                     outcomes resulting from the use of the Website or Services.
@@ -159,7 +159,7 @@ export default function Disclaimer() {
                 </p>
 
                 <p className="leading-8 mb-4">
-                    myhub24 shall not be liable for any direct, indirect,
+                    LearningHub24 shall not be liable for any direct, indirect,
                     incidental, consequential, special, or punitive damages
                     arising out of or relating to the use of, or inability to
                     use, the Website or Services.
@@ -182,7 +182,7 @@ export default function Disclaimer() {
                 </p>
 
                 <p className="leading-8">
-                    myhub24 does not control or endorse the content,
+                    LearningHub24 does not control or endorse the content,
                     products, services, or privacy practices of any third-party
                     websites. Users access such websites entirely at their own
                     risk.
@@ -226,13 +226,13 @@ export default function Disclaimer() {
 
                 <div className="space-y-2 leading-8">
                     <p>
-                        <strong>myhub24</strong>
+                        <strong>LearningHub24</strong>
                     </p>
                     <p>
-                        <strong>Website:</strong> www.myhub24.com
+                        <strong>Website:</strong> www.learninghub24.com
                     </p>
                     <p>
-                        <strong>Email:</strong> info@myhub24.com
+                        <strong>Email:</strong> info@learninghub24.com
                     </p>
                     <p>
                         <strong>Office Hours:</strong>
