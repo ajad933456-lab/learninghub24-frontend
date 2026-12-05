@@ -96,7 +96,6 @@ export default function PayNowCard() {
               value={fields.amount}
               onChange={(e) => setField('amount', e.target.value)}
               aria-describedby="pay-amount-note"
-              labelAside={<NoExtraChargesNote />}
             />
           </div>
 
@@ -152,17 +151,6 @@ function PayNowHeader() {
   );
 }
 
-/**
- * Reassures the payer that the typed amount is the full charge. Sits beside
- * the Amount label (no extra height) and describes the amount input.
- */
-function NoExtraChargesNote() {
-  return (
-    <span id="pay-amount-note" className="text-[11px] font-semibold text-green-700 sm:text-xs">
-      No GST or extra charges
-    </span>
-  );
-}
 
 /** Wide gradient "Pay Now" button; shows a spinner while checkout is starting. */
 function PayNowSubmitButton({ loading }: { loading: boolean }) {
