@@ -8,7 +8,8 @@ import { IconLoader2, IconEye } from '@tabler/icons-react';
 import { adminApi } from '@/lib/api';
 import type { Payment, User, Plan } from '@/lib/types';
 import { PaymentDetailsModal } from '@/components/ui/payment-details-modal';
-import { gstAmount, formatINR } from '@/lib/utils';
+import { PaymentAmount } from '@/components/ui/payment-amount';
+import { getPayerPhone } from '@/lib/utils';
 
 const statusColor: Record<string, string> = {
   paid: 'border-green-200 bg-green-100 text-green-700',
@@ -69,14 +70,17 @@ export default function AdminPaymentsPage() {
                 payments.map((p) => {
                   const teacher = typeof p.teacher === 'object' ? p.teacher as User : null;
                   const plan = p.plan as Plan;
-                  // For guest payments, fall back to customDetails for display
+                  // For guest payments (header modal and /pay-now page), fall back to customDetails for display
                   const displayName = teacher?.fullName ?? p.customDetails?.fullName ?? '—';
-                  const displayEmail = teacher?.email ?? p.customDetails?.email ?? p.customDetails?.phone ?? '';
+                  const displayEmail = teacher?.email ?? p.customDetails?.email ?? '';
+                  // Guests have no account, so their typed phone is the only way to reach them
+                  const displayPhone = teacher ? undefined : getPayerPhone(p);
                   return (
                     <tr key={p._id} className="hover:bg-muted/20">
                       <td className="px-4 py-3">
                         <p className="font-medium text-foreground">{displayName}</p>
                         <p className="text-xs text-muted-foreground">{displayEmail}</p>
+                        {displayPhone && <p className="text-xs text-muted-foreground">{displayPhone}</p>}
                       </td>
                       <td className="px-4 py-3">
                         {p.paymentType && (
@@ -87,8 +91,7 @@ export default function AdminPaymentsPage() {
                       </td>
                       <td className="px-4 py-3 text-foreground">{typeof plan === 'object' ? plan.name : '—'}</td>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-foreground">{formatINR(p.amount)}</p>
-                        <p className="text-xs text-amber-600 font-medium">+{formatINR(gstAmount(p.amount))} GST (18%)</p>
+                        <PaymentAmount payment={p} />
                       </td>
                       <td className="px-4 py-3 text-foreground">{p.creditsGranted}</td>
                       <td className="px-4 py-3">

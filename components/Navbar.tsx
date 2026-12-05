@@ -33,6 +33,13 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '/contact' },
 ];
 
+/**
+ * Items in the header "More" menu (desktop and mobile): the shareable payment
+ * page, then the legal pages. Kept separate from `legalLinks` so the footer's
+ * legal list does not gain a payment link.
+ */
+const MORE_MENU_LINKS = [{ text: 'Pay Now', href: '/pay-now' }, ...legalLinks];
+
 export default function Navbar() {
   const { user, signOut, loading } = useAuth();
   const router = useRouter();
@@ -98,7 +105,7 @@ export default function Navbar() {
               More
             </DropdownMenuTrigger>
             <DropdownMenuContent className="bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border w-40 text-white">
-              {legalLinks.map((link) => (
+              {MORE_MENU_LINKS.map((link) => (
                 <DropdownMenuItem key={link.text} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
                   {link.text}
                 </DropdownMenuItem>
@@ -282,7 +289,7 @@ export default function Navbar() {
                     More
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent className="w-48 bg-gradient-to-r from-blue-900 via-teal-800 to-emerald-600 border-black/20 border text-white">
-                    {legalLinks.map((link) => (
+                    {MORE_MENU_LINKS.map((link) => (
                       <DropdownMenuItem key={link.text} className="text-white focus:text-white focus:bg-white/10 cursor-pointer" render={<Link href={link.href} />}>
                         {link.text}
                       </DropdownMenuItem>

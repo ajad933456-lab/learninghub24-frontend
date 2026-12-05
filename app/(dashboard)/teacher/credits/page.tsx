@@ -8,7 +8,7 @@ import { IconCoinRupee, IconLoader2, IconArrowUp, IconArrowDown, IconEye } from 
 import { teacherApi, paymentApi } from '@/lib/api';
 import type { Payment, EnquiryTransaction, Plan } from '@/lib/types';
 import { PaymentDetailsModal } from '@/components/ui/payment-details-modal';
-import { gstAmount, formatINR } from '@/lib/utils';
+import { PaymentAmount } from '@/components/ui/payment-amount';
 
 export default function TeacherCreditsPage() {
   const [credits, setCredits] = useState<number | null>(null);
@@ -100,7 +100,6 @@ export default function TeacherCreditsPage() {
           ) : (
             payments.map((payment) => {
               const plan = payment.plan as Plan;
-              const priceINR = Math.round(payment.amount / 100);
               return (
                 <div key={payment._id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-sm">
                   <div>
@@ -116,8 +115,7 @@ export default function TeacherCreditsPage() {
                   </div>
                   <div className="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-border gap-2 sm:gap-1">
                     <div className="text-right">
-                      <p className="text-sm font-bold text-foreground">{formatINR(payment.amount)}</p>
-                      <p className="text-xs text-amber-600 font-medium">+{formatINR(gstAmount(payment.amount))} GST (18%)</p>
+                      <PaymentAmount payment={payment} totalClassName="text-sm font-bold" />
                     </div>
                     <div className="flex items-center gap-2">
                       <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${payment.status === 'paid' ? 'border-emerald-200 bg-emerald-100 text-emerald-700' :
